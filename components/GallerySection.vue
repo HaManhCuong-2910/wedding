@@ -2,10 +2,22 @@
 import { ChevronLeft, ChevronRight, Expand, X } from 'lucide-vue-next'
 import { WEDDING_DATA, type WeddingPhoto } from '~/data/wedding'
 
-type ChapterFilter = 'all' | 'woodland' | 'aodai' | 'studio'
+type ChapterFilter = 'all' | 'woodland' | 'studio' | 'aodai'
 
 const activeFilter = ref<ChapterFilter>('all')
 const lightboxIndex = ref<number | null>(null)
+
+const trackRef = ref<HTMLElement | null>(null)
+const canScrollLeft = ref(false)
+const canScrollRight = ref(true)
+const scrollProgress = ref(0)
+const activeCardIndex = ref(0)
+
+// Mouse drag-to-scroll state (touch swipes use native momentum scroll-snap)
+let isMouseDragging = false
+let dragStartX = 0
+let dragStartScrollLeft = 0
+let suppressCardClick = false
 
 const filters: { key: ChapterFilter; label: string; count: number }[] = [
   { key: 'all', label: 'Tất cả', count: WEDDING_DATA.gallery.length },
@@ -15,14 +27,14 @@ const filters: { key: ChapterFilter; label: string; count: number }[] = [
     count: WEDDING_DATA.gallery.filter((p) => p.chapter === 'woodland').length,
   },
   {
-    key: 'aodai',
-    label: 'Áo Dài Đỏ',
-    count: WEDDING_DATA.gallery.filter((p) => p.chapter === 'aodai').length,
-  },
-  {
     key: 'studio',
     label: 'Studio Trắng',
     count: WEDDING_DATA.gallery.filter((p) => p.chapter === 'studio').length,
+  },
+  {
+    key: 'aodai',
+    label: 'Áo Dài Đỏ',
+    count: WEDDING_DATA.gallery.filter((p) => p.chapter === 'aodai').length,
   },
 ]
 
@@ -35,6 +47,88 @@ const currentPhoto = computed<WeddingPhoto | null>(() => {
   if (lightboxIndex.value === null) return null
   return filteredPhotos.value[lightboxIndex.value] ?? null
 })
+
+function updateScrollState() {
+  const el = trackRef.value
+  const total = filteredPhotos.value.length
+  if (!el || total === 0) {
+    canScrollLeft.value = false
+    canScrollRight.value = false
+    scrollProgress.value = 100
+    activeCardIndex.value = 0
+    return
+  }
+
+  const maxScroll = Math.max(0, el.scrollWidth - el.clientWidth)
+  const left = Math.max(0, el.scrollLeft)
+
+  canScrollLeft.value = left > 8
+  canScrollRight.value = maxScroll > 8 && left < maxScroll - 8
+  scrollProgress.value = maxScroll > 0 ? Math.min(100, Math.round((left / maxScroll) * 100)) : 100
+
+  if (maxScroll <= 0 || total === 1) {
+    activeCardIndex.value = 0
+  } else {
+    activeCardIndex.value = Math.min(total - 1, Math.round((left / maxScroll) * (total - 1)))
+  }
+}
+
+function scrollByStep(direction: -1 | 1) {
+  const el = trackRef.value
+  if (!el) return
+  const firstCard = el.querySelector<HTMLElement>('[data-album-card]')
+  const step = firstCard ? firstCard.offsetWidth + 20 : Math.max(280, el.clientWidth * 0.75)
+  el.scrollBy({
+    left: direction * step,
+    behavior: 'smooth',
+  })
+}
+
+function onTrackPointerDown(event: PointerEvent) {
+  if (event.pointerType !== 'mouse' || event.button !== 0) return
+  const el = trackRef.value
+  if (!el) return
+
+  isMouseDragging = true
+  suppressCardClick = false
+  dragStartX = event.clientX
+  dragStartScrollLeft = el.scrollLeft
+
+  window.addEventListener('pointermove', onWindowPointerMove)
+  window.addEventListener('pointerup', onWindowPointerUp)
+  window.addEventListener('pointercancel', onWindowPointerUp)
+}
+
+function onWindowPointerMove(event: PointerEvent) {
+  if (!isMouseDragging) return
+  const el = trackRef.value
+  if (!el) return
+
+  const deltaX = event.clientX - dragStartX
+  if (Math.abs(deltaX) > 6) {
+    suppressCardClick = true
+    el.scrollLeft = dragStartScrollLeft - deltaX
+  }
+}
+
+function onWindowPointerUp() {
+  if (!isMouseDragging) return
+  isMouseDragging = false
+  window.removeEventListener('pointermove', onWindowPointerMove)
+  window.removeEventListener('pointerup', onWindowPointerUp)
+  window.removeEventListener('pointercancel', onWindowPointerUp)
+
+  if (suppressCardClick) {
+    setTimeout(() => {
+      suppressCardClick = false
+    }, 0)
+  }
+}
+
+function handleCardClick(index: number) {
+  if (suppressCardClick) return
+  openLightbox(index)
+}
 
 function openLightbox(index: number) {
   lightboxIndex.value = index
@@ -69,16 +163,27 @@ function onKeydown(event: KeyboardEvent) {
   else if (event.key === 'ArrowRight') nextPhoto()
 }
 
-watch(activeFilter, () => {
+watch(activeFilter, async () => {
   if (lightboxIndex.value !== null) closeLightbox()
+  await nextTick()
+  if (trackRef.value) {
+    trackRef.value.scrollLeft = 0
+  }
+  updateScrollState()
 })
 
 onMounted(() => {
   window.addEventListener('keydown', onKeydown)
+  window.addEventListener('resize', updateScrollState, { passive: true })
+  updateScrollState()
 })
 
 onBeforeUnmount(() => {
   window.removeEventListener('keydown', onKeydown)
+  window.removeEventListener('resize', updateScrollState)
+  window.removeEventListener('pointermove', onWindowPointerMove)
+  window.removeEventListener('pointerup', onWindowPointerUp)
+  window.removeEventListener('pointercancel', onWindowPointerUp)
   if (typeof document !== 'undefined') {
     document.body.style.overflow = ''
   }
@@ -129,46 +234,98 @@ onBeforeUnmount(() => {
         </button>
       </div>
 
-      <!-- Responsive editorial grid -->
-      <div class="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-        <button
-          v-for="(photo, index) in filteredPhotos"
-          :key="photo.id"
-          v-reveal="{ variant: 'scale', delay: (index % 3) * 70 }"
-          type="button"
-          class="group relative min-w-0 cursor-pointer overflow-hidden rounded-2xl border border-[#1E1916]/10 bg-[#F2EBE0] text-left shadow-[var(--shadow-card)] transition duration-300 hover:shadow-[var(--shadow-editorial)]"
-          :aria-label="`Xem ảnh lớn: ${photo.caption}`"
-          @click="openLightbox(index)"
+      <!-- Horizontal editorial scroll track + navigation bar -->
+      <div v-reveal="{ variant: 'up', delay: 120 }" class="mt-10">
+        <div
+          ref="trackRef"
+          class="gallery-track flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain pb-2 select-none sm:gap-5 lg:gap-6"
+          aria-label="Danh sách ảnh cưới cuộn ngang"
+          @scroll.passive="updateScrollState"
+          @pointerdown="onTrackPointerDown"
         >
-          <div class="relative overflow-hidden">
-            <img
-              :src="photo.thumbSrc"
-              :srcset="`${photo.thumbSrc} 680w, ${photo.src} 1280w`"
-              sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 360px"
-              :alt="photo.alt"
-              width="680"
-              height="1020"
-              loading="lazy"
-              decoding="async"
-              class="aspect-[2/3] w-full object-cover object-top transition duration-700 ease-out group-hover:scale-[1.035]"
-            >
-            <span
-              class="absolute top-3.5 right-3.5 flex h-9 w-9 items-center justify-center rounded-full bg-[#1E1916]/75 text-[#FAF5ED] opacity-0 transition duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
-              aria-hidden="true"
-            >
-              <Expand class="h-4 w-4" />
+          <button
+            v-for="(photo, index) in filteredPhotos"
+            :key="photo.id"
+            data-album-card
+            type="button"
+            class="group relative w-[78vw] max-w-[300px] shrink-0 snap-center cursor-pointer overflow-hidden rounded-2xl border border-[#1E1916]/10 bg-[#F2EBE0] text-left shadow-[var(--shadow-card)] transition duration-300 hover:shadow-[var(--shadow-editorial)] sm:w-[300px] sm:max-w-none sm:snap-start lg:w-[328px]"
+            :aria-label="`Xem ảnh lớn ${String(index + 1).padStart(2, '0')}: ${photo.caption}`"
+            @click="handleCardClick(index)"
+          >
+            <div class="relative overflow-hidden">
+              <img
+                :src="photo.thumbSrc"
+                :srcset="`${photo.thumbSrc} 680w, ${photo.src} 1280w`"
+                sizes="(max-width: 640px) 78vw, 328px"
+                :alt="photo.alt"
+                width="680"
+                height="1020"
+                loading="lazy"
+                decoding="async"
+                draggable="false"
+                class="aspect-[2/3] w-full object-cover object-top transition duration-700 ease-out group-hover:scale-[1.035]"
+              >
+              <span
+                class="absolute top-3.5 right-3.5 flex h-9 w-9 items-center justify-center rounded-full bg-[#1E1916]/75 text-[#FAF5ED] opacity-0 transition duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
+                aria-hidden="true"
+              >
+                <Expand class="h-4 w-4" />
+              </span>
+            </div>
+
+            <div class="flex items-center justify-between gap-3 bg-[#FBF8F3] px-4 py-3.5">
+              <span class="min-w-0 truncate font-display text-base font-medium text-[#1E1916]">
+                <span class="mr-1.5 text-xs font-semibold text-[#8A1525] tabular-nums">
+                  {{ String(index + 1).padStart(2, '0') }}
+                </span>
+                <span>{{ photo.caption }}</span>
+              </span>
+              <span class="shrink-0 text-xs font-medium text-[#8A1525]">
+                {{ photo.chapterLabel }}
+              </span>
+            </div>
+          </button>
+        </div>
+
+        <!-- Track progress bar & Prev/Next controls -->
+        <div class="mt-5 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex min-w-0 flex-1 items-center gap-3">
+            <div class="h-1 max-w-[200px] flex-1 overflow-hidden rounded-full bg-[#1E1916]/12 sm:max-w-xs">
+              <div
+                class="h-full rounded-full bg-gradient-to-r from-[#8A1525] to-[#B38945] transition-all duration-300"
+                :style="{ width: `${Math.max(12, scrollProgress)}%` }"
+              />
+            </div>
+            <span class="shrink-0 text-xs font-medium text-[#554A44] tabular-nums">
+              {{ String(activeCardIndex + 1).padStart(2, '0') }} / {{ String(filteredPhotos.length).padStart(2, '0') }}
             </span>
           </div>
 
-          <div class="flex items-center justify-between gap-3 bg-[#FBF8F3] px-4 py-3.5">
-            <span class="min-w-0 truncate font-display text-base font-medium text-[#1E1916]">
-              {{ photo.caption }}
-            </span>
-            <span class="shrink-0 text-xs font-medium text-[#8A1525]">
-              {{ photo.chapterLabel }}
-            </span>
+          <p class="order-3 w-full text-center text-xs text-[#6F635B] sm:order-2 sm:w-auto">
+            Lướt ngang để xem thêm · Chạm vào ảnh để phóng to
+          </p>
+
+          <div class="order-2 flex items-center gap-2 sm:order-3">
+            <button
+              type="button"
+              :disabled="!canScrollLeft"
+              class="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#1E1916]/16 bg-[#FBF8F3] text-[#1E1916] transition hover:border-[#8A1525] hover:text-[#8A1525] disabled:cursor-not-allowed disabled:opacity-35"
+              aria-label="Cuộn sang trái xem ảnh trước"
+              @click="scrollByStep(-1)"
+            >
+              <ChevronLeft class="h-4 w-4" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              :disabled="!canScrollRight"
+              class="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#1E1916]/16 bg-[#FBF8F3] text-[#1E1916] transition hover:border-[#8A1525] hover:text-[#8A1525] disabled:cursor-not-allowed disabled:opacity-35"
+              aria-label="Cuộn sang phải xem ảnh tiếp"
+              @click="scrollByStep(1)"
+            >
+              <ChevronRight class="h-4 w-4" aria-hidden="true" />
+            </button>
           </div>
-        </button>
+        </div>
       </div>
     </div>
 
@@ -241,3 +398,14 @@ onBeforeUnmount(() => {
     </Teleport>
   </section>
 </template>
+
+<style scoped>
+.gallery-track {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.gallery-track::-webkit-scrollbar {
+  display: none;
+}
+</style>
