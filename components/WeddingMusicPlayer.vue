@@ -19,6 +19,44 @@ watch(
 )
 
 let gestureListenersActive = false
+let fadeRafId: number | null = null
+const TARGET_VOLUME = 0.55
+
+function cancelFadeIn() {
+  if (fadeRafId !== null && typeof window !== 'undefined') {
+    cancelAnimationFrame(fadeRafId)
+    fadeRafId = null
+  }
+}
+
+function fadeInVolume(audio: HTMLAudioElement) {
+  cancelFadeIn()
+  if (typeof window === 'undefined' || typeof performance === 'undefined') {
+    audio.volume = TARGET_VOLUME
+    return
+  }
+
+  const startVol = 0.05
+  const durationMs = 250
+  const startTime = performance.now()
+  audio.volume = startVol
+
+  const step = (now: number) => {
+    if (audio.paused) {
+      fadeRafId = null
+      return
+    }
+    const progress = Math.min(1, (now - startTime) / durationMs)
+    audio.volume = startVol + (TARGET_VOLUME - startVol) * progress
+    if (progress < 1) {
+      fadeRafId = requestAnimationFrame(step)
+    } else {
+      fadeRafId = null
+    }
+  }
+
+  fadeRafId = requestAnimationFrame(step)
+}
 
 function removeGestureUnlock() {
   if (!gestureListenersActive || typeof window === 'undefined') return
@@ -83,6 +121,7 @@ function togglePlay() {
   removeGestureUnlock()
 
   if (!audio.paused) {
+    cancelFadeIn()
     audio.pause()
     isPlaying.value = false
     userPaused.value = true
@@ -97,9 +136,19 @@ function onNativePlay() {
   isPlaying.value = true
   needsGesture.value = false
   removeGestureUnlock()
+  const audio = audioRef.value
+  if (audio) {
+    if (audio.currentTime < 0.6) {
+      fadeInVolume(audio)
+    } else {
+      cancelFadeIn()
+      audio.volume = TARGET_VOLUME
+    }
+  }
 }
 
 function onNativePause() {
+  cancelFadeIn()
   isPlaying.value = false
 }
 
@@ -111,11 +160,12 @@ defineExpose({
 onMounted(() => {
   const audio = audioRef.value
   if (!audio) return
-  audio.volume = 0.55
+  audio.volume = TARGET_VOLUME
   attemptPlay(false)
 })
 
 onBeforeUnmount(() => {
+  cancelFadeIn()
   removeGestureUnlock()
 })
 </script>
@@ -124,7 +174,7 @@ onBeforeUnmount(() => {
   <div class="fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-[55]">
     <audio
       ref="audioRef"
-      src="/de_danh_cho_em.mp3"
+      src="/de_danh_cho_em_cut.mp3"
       loop
       preload="metadata"
       playsinline
