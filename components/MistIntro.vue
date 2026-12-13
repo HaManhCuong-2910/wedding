@@ -113,6 +113,14 @@ function startSequence(isReplay = false) {
     return
   }
 
+  const previewStage = !isReplay
+    ? new URLSearchParams(window.location.search).get('introStage')
+    : null
+  if (previewStage === 'wave' || previewStage === 'meet') {
+    stage.value = previewStage
+    return
+  }
+
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   if (prefersReduced) {
     // Keep a calm static welcoming scene rather than flashing/closing immediately on mount
@@ -248,21 +256,21 @@ onBeforeUnmount(() => {
           </div>
         </div>
 
-        <!-- Characters Stage -->
+        <!-- Characters Stage (centered strictly around left-1/2 vertical curtain seam) -->
         <div
-          class="relative flex h-[205px] w-full max-w-[540px] cursor-pointer items-end justify-center gap-1 sm:h-[320px] sm:gap-2 md:h-[348px]"
+          class="characters-stage relative h-[215px] w-full max-w-[540px] cursor-pointer sm:h-[330px] md:h-[360px]"
           title="Chạm để mở thiệp cưới"
           @click="triggerOpen(true)"
         >
-          <!-- Pure CSS radial golden halo glow (zero expensive blur filters during motion) -->
+          <!-- Pure CSS radial golden halo glow (centered strictly by CSS transform only) -->
           <div
-            class="couple-halo pointer-events-none absolute bottom-1 left-1/2 h-52 w-72 -translate-x-1/2 rounded-full sm:h-80 sm:w-[440px]"
+            class="couple-halo pointer-events-none absolute bottom-0 left-1/2 h-56 w-80 sm:h-80 sm:w-[460px]"
             aria-hidden="true"
           />
 
-          <!-- Heart & Sparkle Burst when the couple meets in the middle -->
+          <!-- Heart & Sparkle Burst centered symmetrically between both characters -->
           <div
-            class="heart-burst-origin pointer-events-none absolute top-[32%] left-1/2 z-20 -translate-x-1/2 -translate-y-1/2"
+            class="heart-burst-origin pointer-events-none absolute top-[30%] left-1/2 z-20 -translate-x-1/2 -translate-y-1/2"
             aria-hidden="true"
           >
             <!-- Central glowing heart badge -->
@@ -311,16 +319,16 @@ onBeforeUnmount(() => {
             </svg>
           </div>
 
-          <!-- BRIDE (Nguyễn Thị Huyền) — nested single-purpose GPU transform rig -->
-          <div class="character-actor actor-bride group relative z-10 flex flex-col items-center">
-            <div class="actor-hop hop-bride flex flex-col items-center">
-              <!-- Cute speech bubble -->
-              <div class="speech-bubble bubble-bride mb-1 max-w-[148px] truncate rounded-full border border-[#DEC18A]/55 bg-[#FAF5ED] px-2.5 py-0.5 text-[10px] font-medium text-[#6E111E] shadow-md sm:mb-1.5 sm:max-w-none sm:px-3.5 sm:py-1 sm:text-xs">
+          <!-- BRIDE (Nguyễn Thị Huyền) — anchored on headCenterX=49.3% & footCenterX=50.1% -->
+          <div class="character-actor actor-bride group absolute bottom-0 left-1/2 z-10">
+            <div class="actor-hop hop-bride relative">
+              <!-- Cute speech bubble centered strictly over tiara (49.3%) at matched vertical elevation -->
+              <div class="speech-bubble bubble-bride absolute bottom-[calc(100%+10px)] left-[49.3%] z-20 whitespace-nowrap rounded-full border border-[#DEC18A]/55 bg-[#FAF5ED] px-2.5 py-0.5 text-[10px] font-medium text-[#6E111E] shadow-md sm:bottom-[calc(100%+16px)] sm:px-3.5 sm:py-1 sm:text-xs md:bottom-[calc(100%+17px)]">
                 <span>Chào bạn tới dự!</span>
               </div>
 
               <div class="actor-lean lean-bride">
-                <div class="character-rig rig-bride relative aspect-[519/978] h-[155px] max-w-[44vw] transition-transform duration-300 group-hover:scale-[1.03] sm:h-[255px] sm:max-w-none md:h-[285px]">
+                <div class="character-rig rig-bride relative aspect-[519/978] h-[155px] transition-transform duration-300 group-hover:scale-[1.03] sm:h-[255px] md:h-[285px]">
                   <img
                     src="/intro-bride-base.webp"
                     alt="Nhân vật chibi 3D cô dâu Nguyễn Thị Huyền mặc váy cưới trắng"
@@ -364,23 +372,23 @@ onBeforeUnmount(() => {
               </div>
             </div>
 
-            <!-- Soft radial ground shadow synced with Bride hops (zero blur filter) -->
+            <!-- Soft radial ground shadow centered on Bride skirt hem (50.1%) -->
             <div
-              class="actor-shadow shadow-bride pointer-events-none -mt-1.5 h-3.5 w-20 rounded-full sm:-mt-2 sm:h-4 sm:w-32"
+              class="actor-shadow shadow-bride pointer-events-none absolute -bottom-1.5 left-[50.1%] h-3.5 w-20 rounded-full sm:h-4 sm:w-32"
               aria-hidden="true"
             />
           </div>
 
-          <!-- GROOM (Phùng Quang Công) — nested single-purpose GPU transform rig -->
-          <div class="character-actor actor-groom group relative z-10 flex flex-col items-center">
-            <div class="actor-hop hop-groom flex flex-col items-center">
-              <!-- Cute speech bubble -->
-              <div class="speech-bubble bubble-groom mb-1 max-w-[148px] truncate rounded-full border border-[#DEC18A]/55 bg-[#FAF5ED] px-2.5 py-0.5 text-[10px] font-medium text-[#6E111E] shadow-md sm:mb-1.5 sm:max-w-none sm:px-3.5 sm:py-1 sm:text-xs">
+          <!-- GROOM (Phùng Quang Công) — anchored on headCenterX=59.8% & footCenterX=57.1% -->
+          <div class="character-actor actor-groom group absolute bottom-0 left-1/2 z-10">
+            <div class="actor-hop hop-groom relative">
+              <!-- Cute speech bubble centered strictly over Groom head (59.8%) at same elevation as Bride -->
+              <div class="speech-bubble bubble-groom absolute bottom-[calc(100%+4px)] left-[59.8%] z-20 whitespace-nowrap rounded-full border border-[#DEC18A]/55 bg-[#FAF5ED] px-2.5 py-0.5 text-[10px] font-medium text-[#6E111E] shadow-md sm:bottom-[calc(100%+6px)] sm:px-3.5 sm:py-1 sm:text-xs md:bottom-[calc(100%+6px)]">
                 <span>Tụi mình cưới rồi!</span>
               </div>
 
               <div class="actor-lean lean-groom">
-                <div class="character-rig rig-groom relative aspect-[431/990] h-[155px] max-w-[44vw] transition-transform duration-300 group-hover:scale-[1.03] sm:h-[255px] sm:max-w-none md:h-[285px]">
+                <div class="character-rig rig-groom relative aspect-[431/990] h-[161px] transition-transform duration-300 group-hover:scale-[1.03] sm:h-[265px] md:h-[296px]">
                   <!-- Groom's waving hand renders BEHIND cuff/jacket so rotated wrist glides seamlessly -->
                   <img
                     src="/intro-groom-hand.webp"
@@ -425,9 +433,9 @@ onBeforeUnmount(() => {
               </div>
             </div>
 
-            <!-- Soft radial ground shadow synced with Groom hops (zero blur filter) -->
+            <!-- Soft radial ground shadow centered strictly on Groom shoes (57.1%) -->
             <div
-              class="actor-shadow shadow-groom pointer-events-none -mt-1.5 h-3.5 w-16 rounded-full sm:-mt-2 sm:h-4 sm:w-28"
+              class="actor-shadow shadow-groom pointer-events-none absolute -bottom-1.5 left-[57.1%] h-3.5 w-16 rounded-full sm:h-4 sm:w-28"
               aria-hidden="true"
             />
           </div>
@@ -454,43 +462,42 @@ onBeforeUnmount(() => {
 
 <style scoped>
 /* =========================================================
-   Responsive Stage Offsets & Jump Clearances
+   Responsive Symmetrical Gaps From Center Curtain Seam (left-1/2)
    ========================================================= */
 .couple-intro {
   --hop-peak: -14px;
   --jump-peak: -18px;
+  --start-gap: 132px;
+  --wave-gap: 72px;
+  --meet-gap: 58px;
+  --part-gap: 96px;
 }
 
 .actor-bride {
-  --enter-start-x: -72%;
-  --enter-x: -18%;
-  --meet-x: 4%;
+  --body-cx: -49.3%;
 }
 
 .actor-groom {
-  --enter-start-x: 72%;
-  --enter-x: 18%;
-  --meet-x: -4%;
+  --body-cx: -59.8%;
 }
 
 @media (min-width: 640px) {
   .couple-intro {
     --hop-peak: -20px;
     --jump-peak: -26px;
+    --start-gap: 215px;
+    --wave-gap: 102px;
+    --meet-gap: 74px;
+    --part-gap: 145px;
   }
 }
 
-@media (max-width: 480px) {
-  .actor-bride {
-    --enter-start-x: -36%;
-    --enter-x: -4%;
-    --meet-x: 2%;
-  }
-
-  .actor-groom {
-    --enter-start-x: 36%;
-    --enter-x: 4%;
-    --meet-x: -2%;
+@media (min-width: 768px) {
+  .couple-intro {
+    --start-gap: 240px;
+    --wave-gap: 112px;
+    --meet-gap: 82px;
+    --part-gap: 162px;
   }
 }
 
@@ -605,11 +612,12 @@ onBeforeUnmount(() => {
 
 .couple-halo {
   background: radial-gradient(
-    circle,
-    rgba(232, 200, 130, 0.32) 0%,
-    rgba(242, 125, 147, 0.14) 44%,
-    transparent 72%
+    closest-side,
+    rgba(232, 200, 130, 0.34) 0%,
+    rgba(242, 125, 147, 0.14) 52%,
+    transparent 100%
   );
+  transform: translate3d(-50%, 0, 0);
   opacity: 0;
   transition: opacity 0.75s ease-out;
   will-change: transform, opacity;
@@ -635,32 +643,43 @@ onBeforeUnmount(() => {
     opacity 0.65s ease-out;
 }
 
-.stage-ready .actor-bride,
+.stage-ready .actor-bride {
+  opacity: 0;
+  transform: translate3d(calc(var(--body-cx) - var(--start-gap)), 0, 0);
+}
+
 .stage-ready .actor-groom {
   opacity: 0;
-  transform: translate3d(var(--enter-start-x), 0, 0);
+  transform: translate3d(calc(var(--body-cx) + var(--start-gap)), 0, 0);
 }
 
 .stage-enter .actor-bride,
 .stage-wave .actor-bride {
   opacity: 1;
-  transform: translate3d(var(--enter-x), 0, 0);
+  transform: translate3d(calc(var(--body-cx) - var(--wave-gap)), 0, 0);
 }
 
 .stage-enter .actor-groom,
 .stage-wave .actor-groom {
   opacity: 1;
-  transform: translate3d(var(--enter-x), 0, 0);
+  transform: translate3d(calc(var(--body-cx) + var(--wave-gap)), 0, 0);
 }
 
 .stage-enter .actor-groom {
-  transition-delay: 75ms;
+  transition-delay: 45ms;
 }
 
-.stage-meet .actor-bride,
+.stage-meet .actor-bride {
+  opacity: 1;
+  transform: translate3d(calc(var(--body-cx) - var(--meet-gap)), 0, 0);
+  transition:
+    transform 1.05s cubic-bezier(0.37, 0, 0.23, 1),
+    opacity 0.6s ease;
+}
+
 .stage-meet .actor-groom {
   opacity: 1;
-  transform: translate3d(var(--meet-x), 0, 0);
+  transform: translate3d(calc(var(--body-cx) + var(--meet-gap)), 0, 0);
   transition:
     transform 1.05s cubic-bezier(0.37, 0, 0.23, 1),
     opacity 0.6s ease;
@@ -668,7 +687,7 @@ onBeforeUnmount(() => {
 
 .stage-parting .actor-bride {
   opacity: 0;
-  transform: translate3d(calc(var(--meet-x) - 16%), -8px, 0) scale3d(0.96, 0.96, 1);
+  transform: translate3d(calc(var(--body-cx) - var(--part-gap)), -8px, 0) scale3d(0.96, 0.96, 1);
   transition:
     transform 0.95s cubic-bezier(0.4, 0, 0.2, 1),
     opacity 0.7s ease;
@@ -676,7 +695,7 @@ onBeforeUnmount(() => {
 
 .stage-parting .actor-groom {
   opacity: 0;
-  transform: translate3d(calc(var(--meet-x) + 16%), -8px, 0) scale3d(0.96, 0.96, 1);
+  transform: translate3d(calc(var(--body-cx) + var(--part-gap)), -8px, 0) scale3d(0.96, 0.96, 1);
   transition:
     transform 0.95s cubic-bezier(0.4, 0, 0.2, 1),
     opacity 0.7s ease;
@@ -731,7 +750,7 @@ onBeforeUnmount(() => {
 }
 
 .stage-enter .hop-groom {
-  animation: enterWalkHop 1.25s linear 75ms forwards;
+  animation: enterWalkHop 1.25s linear 45ms forwards;
 }
 
 .stage-meet .hop-bride {
@@ -743,13 +762,20 @@ onBeforeUnmount(() => {
 }
 
 /* =========================================================
-   3. Affectionate Lean Layer (.actor-lean) — Smooth Transition
+   3. Affectionate Lean Layer (.actor-lean) — Spine-Aligned Origin
    ========================================================= */
 .actor-lean {
-  transform-origin: bottom center;
   transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
   backface-visibility: hidden;
+}
+
+.lean-bride {
+  transform-origin: 49.3% 100%;
+}
+
+.lean-groom {
+  transform-origin: 59.8% 100%;
 }
 
 .stage-meet .lean-bride {
@@ -761,12 +787,19 @@ onBeforeUnmount(() => {
 }
 
 /* =========================================================
-   4. Continuous Idle Life Layer (.character-rig) — Zero Reset Across Stages
+   4. Continuous Idle Life Layer (.character-rig) — Spine-Aligned Origin
    ========================================================= */
 .character-rig {
-  transform-origin: bottom center;
   will-change: transform;
   backface-visibility: hidden;
+}
+
+.rig-bride {
+  transform-origin: 49.3% 100%;
+}
+
+.rig-groom {
+  transform-origin: 59.8% 100%;
 }
 
 @keyframes gentleSwayBride {
@@ -892,6 +925,7 @@ onBeforeUnmount(() => {
     rgba(24, 2, 6, 0.24) 50%,
     transparent 74%
   );
+  transform: translate3d(-50%, 0, 0) scale3d(1, 1, 1);
   will-change: transform, opacity;
   transition: opacity 0.55s ease;
 }
@@ -899,44 +933,44 @@ onBeforeUnmount(() => {
 @keyframes shadowWalkHop {
   0% {
     opacity: 0.82;
-    transform: scale3d(1, 1, 1);
+    transform: translate3d(-50%, 0, 0) scale3d(1, 1, 1);
     animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
   }
   24% {
     opacity: 0.38;
-    transform: scale3d(0.72, 0.72, 1);
+    transform: translate3d(-50%, 0, 0) scale3d(0.72, 0.72, 1);
     animation-timing-function: cubic-bezier(0.55, 0.06, 0.68, 0.19);
   }
   50% {
     opacity: 0.86;
-    transform: scale3d(1.04, 1.04, 1);
+    transform: translate3d(-50%, 0, 0) scale3d(1.04, 1.04, 1);
     animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
   }
   72% {
     opacity: 0.46;
-    transform: scale3d(0.78, 0.78, 1);
+    transform: translate3d(-50%, 0, 0) scale3d(0.78, 0.78, 1);
     animation-timing-function: cubic-bezier(0.55, 0.06, 0.68, 0.19);
   }
   100% {
     opacity: 0.82;
-    transform: scale3d(1, 1, 1);
+    transform: translate3d(-50%, 0, 0) scale3d(1, 1, 1);
   }
 }
 
 @keyframes shadowJoyHop {
   0% {
     opacity: 0.84;
-    transform: scale3d(1, 1, 1);
+    transform: translate3d(-50%, 0, 0) scale3d(1, 1, 1);
     animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
   }
   44% {
     opacity: 0.34;
-    transform: scale3d(0.66, 0.66, 1);
+    transform: translate3d(-50%, 0, 0) scale3d(0.66, 0.66, 1);
     animation-timing-function: cubic-bezier(0.55, 0.06, 0.68, 0.19);
   }
   100% {
     opacity: 0.84;
-    transform: scale3d(1, 1, 1);
+    transform: translate3d(-50%, 0, 0) scale3d(1, 1, 1);
   }
 }
 
@@ -949,7 +983,7 @@ onBeforeUnmount(() => {
 }
 
 .stage-enter .shadow-groom {
-  animation: shadowWalkHop 1.25s linear 75ms forwards;
+  animation: shadowWalkHop 1.25s linear 45ms forwards;
 }
 
 .stage-meet .shadow-bride {
@@ -965,11 +999,11 @@ onBeforeUnmount(() => {
 }
 
 /* =========================================================
-   Speech Bubbles
+   Speech Bubbles (preserve -50% horizontal centering over headCenterX)
    ========================================================= */
 .speech-bubble {
   opacity: 0;
-  transform: translate3d(0, 10px, 0) scale3d(0.86, 0.86, 1);
+  transform: translate3d(-50%, 10px, 0) scale3d(0.86, 0.86, 1);
   transition:
     opacity 0.42s cubic-bezier(0.16, 1, 0.3, 1),
     transform 0.48s cubic-bezier(0.16, 1, 0.3, 1);
@@ -979,19 +1013,19 @@ onBeforeUnmount(() => {
 .stage-wave .bubble-bride,
 .stage-meet .bubble-bride {
   opacity: 1;
-  transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+  transform: translate3d(-50%, 0, 0) scale3d(1, 1, 1);
 }
 
 .stage-wave .bubble-groom,
 .stage-meet .bubble-groom {
   opacity: 1;
-  transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+  transform: translate3d(-50%, 0, 0) scale3d(1, 1, 1);
   transition-delay: 180ms;
 }
 
 .stage-parting .speech-bubble {
   opacity: 0;
-  transform: translate3d(0, -6px, 0) scale3d(0.92, 0.92, 1);
+  transform: translate3d(-50%, -6px, 0) scale3d(0.92, 0.92, 1);
 }
 
 /* =========================================================
