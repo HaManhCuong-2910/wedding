@@ -1,0 +1,357 @@
+export interface WeddingPhoto {
+  id: string
+  src: string
+  alt: string
+  caption: string
+  chapter: 'woodland' | 'aodai' | 'studio'
+  chapterLabel: string
+  featured?: boolean
+}
+
+export interface CeremonyEvent {
+  id: 'bride' | 'groom'
+  sideLabel: string
+  title: string
+  familyTitle: string
+  dateDisplay: string
+  lunarDate: string
+  weekday: string
+  province: string
+  locationName: string
+  address: string
+  mapUrl: string
+  isTemporaryTime: boolean
+  schedule: {
+    time: string
+    label: string
+    note?: string
+  }[]
+  calendarStartIso: string
+  calendarEndIso: string
+}
+
+export interface BankGiftAccount {
+  id: 'groom' | 'bride'
+  sideLabel: string
+  roleLabel: string
+  recipientName: string
+  bankName: string
+  bankShortCode: string
+  accountNumber: string
+  accountHolder: string
+  transferNote: string
+  /**
+   * Tuỳ chọn: điền đường dẫn ảnh QR thật (vd: '/qr-nha-trai.png')
+   * hoặc link VietQR (vd: 'https://img.vietqr.io/image/VCB-0123456789-compact2.png?accountName=PHUNG%20QUANG%20CONG')
+   * Nếu để trống, web sẽ tự sinh mã QR dạng SVG chuẩn từ thông tin tài khoản.
+   */
+  qrImageUrl?: string
+  isPlaceholder: boolean
+}
+
+export interface LoveStoryChapter {
+  id: string
+  period: string
+  title: string
+  excerpt: string
+  photoSrc: string
+  photoAlt: string
+}
+
+export const WEDDING_DATA = {
+  couple: {
+    groomFullName: 'Phùng Quang Công',
+    groomShortName: 'Quang Công',
+    brideFullName: 'Nguyễn Thị Huyền',
+    brideShortName: 'Nguyễn Huyền',
+    monogram: 'C & H',
+    groomBio:
+      'Người luôn lặng lẽ ở phía sau che chở, mang theo sự dịu dàng, vững chãi và nụ cười ấm áp — là chốn bình yên nhất để em tựa vào qua mọi năm tháng.',
+    brideBio:
+      'Ánh nắng nhỏ rạng rỡ và tinh khôi — người khiến mọi khoảnh khắc bình dị thường ngày bỗng hóa thành điều ngọt ngào đáng nhớ nhất của cuộc đời anh.',
+    groomParents: {
+      title: 'Nhà Trai',
+      father: 'Ông Phùng Quang Chiến',
+      mother: 'Bà Hoàng Thị Nhung',
+    },
+    brideParents: {
+      title: 'Nhà Gái',
+      father: 'Ông Nguyễn Danh Vụ',
+      mother: 'Bà Nguyễn Thị Thu',
+    },
+  },
+
+  date: {
+    isoTarget: '2027-01-01T11:30:00+07:00',
+    day: '01',
+    month: '01',
+    year: '2027',
+    fullDisplay: '01 · 01 · 2027',
+    weekday: 'Thứ Sáu',
+    vietnameseDate: 'Thứ Sáu, ngày 01 tháng 01 năm 2027',
+    lunarDate: 'Tức ngày 24 tháng 11 năm Bính Ngọ',
+    seasonNote: 'Ngày đầu năm mới giữa tiết trời đông xuân giao mùa',
+  },
+
+  googleSheetUrl:
+    'https://docs.google.com/spreadsheets/d/1NL-f8QylIWcGL1gh0hL1LtO-6AiTZUZDyRs4nBsO0a0/edit?gid=0#gid=0',
+
+  heroPhoto: '/2aoboripotxdhwrhxtoefbwt2hbdp0bj7gtjdcmg5.jpg',
+  heroPhotoAlt:
+    'Chú rể Phùng Quang Công và cô dâu Nguyễn Thị Huyền dưới nắng hoàng hôn xuyên qua khăn voan trắng',
+  coupleAccentPhotos: {
+    aodaiFormal: '/2aoboripp39mfn9xf4efpambhfyxwme9xjrrqray12.jpg',
+    aodaiLantern: '/2aoboripp3dbth4w28gsguscopbqfffzivodg58s13.jpg',
+    studioWave: '/2aoboripp3bcappltpjev0x3vjkgkztvywzy86c010.jpg',
+    footerVignette: '/2aoboripoxnile3zrtxqwtzujobz1pexqp352uyi9.jpg',
+  },
+
+  ceremonies: [
+    {
+      id: 'bride',
+      sideLabel: 'Nhà Gái · Bắc Ninh',
+      title: 'Lễ Thành Hôn',
+      familyTitle: 'Tư gia Nhà Gái',
+      dateDisplay: '01 / 01 / 2027',
+      weekday: 'Thứ Sáu',
+      lunarDate: '24/11 năm Bính Ngọ',
+      province: 'Bắc Ninh',
+      locationName: 'Tư gia Nhà Gái',
+      address: 'Nhân Hữu, Nhân Thắng, Bắc Ninh',
+      mapUrl: 'https://www.google.com/maps/search/?api=1&query=Nhan+Huu+Nhan+Thang+Bac+Ninh',
+      isTemporaryTime: false,
+      schedule: [
+        { time: '11:30', label: 'Cử hành Lễ Thành Hôn' },
+      ],
+      calendarStartIso: '2027-01-01T11:30:00+07:00',
+      calendarEndIso: '2027-01-01T14:00:00+07:00',
+    },
+    {
+      id: 'groom',
+      sideLabel: 'Nhà Trai · Lạng Sơn',
+      title: 'Lễ Thành Hôn',
+      familyTitle: 'Tư gia Nhà Trai',
+      dateDisplay: '01 / 01 / 2027',
+      weekday: 'Thứ Sáu',
+      lunarDate: '24/11 năm Bính Ngọ',
+      province: 'Lạng Sơn',
+      locationName: 'Tư gia Nhà Trai',
+      address: 'Số 10 Phai Luông 8, Lương Văn Tri, TP. Lạng Sơn',
+      mapUrl: 'https://www.google.com/maps/search/?api=1&query=So+10+Phai+Luong+8+Luong+Van+Tri+TP+Lang+Son',
+      isTemporaryTime: false,
+      schedule: [
+        { time: '15:30', label: 'Cử hành Lễ Thành Hôn' },
+      ],
+      calendarStartIso: '2027-01-01T15:30:00+07:00',
+      calendarEndIso: '2027-01-01T18:30:00+07:00',
+    },
+  ] satisfies CeremonyEvent[],
+
+  dressCode: [
+    { name: 'Trắng Kem', hex: '#F4EDE1', border: true },
+    { name: 'Đỏ Son', hex: '#7E1422', border: false },
+    { name: 'Xanh Rừng', hex: '#1E3328', border: false },
+    { name: 'Vàng Champagne', hex: '#C6A05B', border: false },
+    { name: 'Đen Thanh Lịch', hex: '#1E1A18', border: false },
+  ],
+
+  stories: [
+    {
+      id: 'first-meet',
+      period: 'Khởi đầu',
+      title: 'Lần chạm mặt giữa triệu người qua',
+      excerpt:
+        'Không ồn ào, chẳng hẹn trước — chỉ là một lần tình cờ chạm ánh mắt giữa nhịp sống hối hả, để rồi nụ cười ấy cứ lặng lẽ ở lại trong tim và hóa thành thương nhớ mỗi ngày.',
+      photoSrc: '/2aoboripowo5ttacdy1pf5efbqqrvtkikyo0isoe7.jpg',
+      photoAlt: 'Quang Công và Nguyễn Thị Huyền mỉm cười nhìn nhau dưới tán cây ngập nắng',
+    },
+    {
+      id: 'falling-in-love',
+      period: 'Đồng hành',
+      title: 'Những tháng ngày bình yên có nhau',
+      excerpt:
+        'Yêu nhau hóa ra thật giản dị: là những buổi chiều cùng đón hoàng hôn, những câu chuyện nhỏ không đầu không cuối, và cảm giác dù ngoài kia có bộn bề đến đâu, chỉ cần nắm tay nhau là thấy đủ đầy.',
+      photoSrc: '/2aoboriporucsaz10wdimluff1rlbikuyblvfjem3.jpg',
+      photoAlt: 'Chú rể nắm tay cô dâu xoay vòng giữa khu rừng nắng chiều',
+    },
+    {
+      id: 'proposal',
+      period: 'Lời hứa',
+      title: 'Chiếc nhẫn nhỏ và lời hẹn trăm năm',
+      excerpt:
+        'Giây phút chiếc nhẫn được lồng vào tay cùng cái gật đầu rạng rỡ, cả hai hiểu rằng mọi dịu dàng đẹp nhất của thanh xuân đều là để dành cho nhau — hôm nay và mãi về sau.',
+      photoSrc: '/2aoboripos4njiix6ovqfxkt5o0rp2fsqbyzvsak4.jpg',
+      photoAlt: 'Quang Công và Nguyễn Thị Huyền rạng rỡ khoe nhẫn cưới',
+    },
+    {
+      id: 'wedding-day',
+      period: '01 · 01 · 2027',
+      title: 'Mở trang mới vào ngày đầu năm',
+      excerpt:
+        'Chọn ngày mùng Một đầu năm 2027 làm dấu mốc về chung một nhà, như lời chúc cho một hành trình mới luôn tinh khôi và ấm áp. Sự hiện diện của Quý gia đình và bạn bè là mảnh ghép trọn vẹn nhất cho ngày hạnh phúc của Công & Huyền.',
+      photoSrc: '/2aoboripoxdrhhngkygvgx7etwsicrabwuvxwozo8.jpg',
+      photoAlt: 'Chú rể ôm cô dâu đầy dịu dàng giữa vườn xanh',
+    },
+  ] satisfies LoveStoryChapter[],
+
+  gallery: [
+    {
+      id: 'photo-05',
+      src: '/2aoboripotxdhwrhxtoefbwt2hbdp0bj7gtjdcmg5.jpg',
+      alt: 'Nắng chiều xuyên qua khăn voan cô dâu Nguyễn Thị Huyền bên chú rể Quang Công',
+      caption: 'Ánh hoàng hôn sau tấm voan',
+      chapter: 'woodland',
+      chapterLabel: 'Rừng Hoàng Hôn',
+      featured: true,
+    },
+    {
+      id: 'photo-13',
+      src: '/2aoboripp3dbth4w28gsguscopbqfffzivodg58s13.jpg',
+      alt: 'Phùng Quang Công và Nguyễn Thị Huyền diện áo dài đỏ cầm đèn Song Hỷ',
+      caption: 'Sắc đỏ Song Hỷ ngày chung đôi',
+      chapter: 'aodai',
+      chapterLabel: 'Áo Dài Đỏ',
+      featured: true,
+    },
+    {
+      id: 'photo-10',
+      src: '/2aoboripp3bcappltpjev0x3vjkgkztvywzy86c010.jpg',
+      alt: 'Cô dâu nâng cao bó hoa trắng và chú rể vẫy tay chào vui tươi trong studio',
+      caption: 'Hân hoan đón chào ngày mới',
+      chapter: 'studio',
+      chapterLabel: 'Studio Trắng',
+    },
+    {
+      id: 'photo-03',
+      src: '/2aoboriporucsaz10wdimluff1rlbikuyblvfjem3.jpg',
+      alt: 'Chú rể nắm tay cô dâu khiêu vũ dưới ánh nắng chiều',
+      caption: 'Điệu khiêu vũ giữa chiều vàng',
+      chapter: 'woodland',
+      chapterLabel: 'Rừng Hoàng Hôn',
+    },
+    {
+      id: 'photo-08',
+      src: '/2aoboripoxdrhhngkygvgx7etwsicrabwuvxwozo8.jpg',
+      alt: 'Chú rể ôm trọn cô dâu trong ánh chiều dịu nhẹ',
+      caption: 'Bình yên trong vòng tay nhau',
+      chapter: 'woodland',
+      chapterLabel: 'Rừng Hoàng Hôn',
+    },
+    {
+      id: 'photo-12',
+      src: '/2aoboripp39mfn9xf4efpambhfyxwme9xjrrqray12.jpg',
+      alt: 'Cô dâu chú rể khoác tay trang trọng trong trang phục áo dài đỏ truyền thống',
+      caption: 'Nét truyền thống Á Đông',
+      chapter: 'aodai',
+      chapterLabel: 'Áo Dài Đỏ',
+    },
+    {
+      id: 'photo-04',
+      src: '/2aoboripos4njiix6ovqfxkt5o0rp2fsqbyzvsak4.jpg',
+      alt: 'Cặp đôi rạng rỡ khoe nhẫn cưới hướng về ống kính',
+      caption: 'Kỷ vật ước hẹn trăm năm',
+      chapter: 'woodland',
+      chapterLabel: 'Rừng Hoàng Hôn',
+    },
+    {
+      id: 'photo-11',
+      src: '/2aoboripp3encxgtfe6hsjf4nzxzcolmsloy2ufg11.jpg',
+      alt: 'Cô dâu khoác tay chú rể mỉm cười vẫy chào trong không gian studio hoa trắng',
+      caption: 'Lời chào trân trọng tới quan khách',
+      chapter: 'studio',
+      chapterLabel: 'Studio Trắng',
+    },
+    {
+      id: 'photo-07',
+      src: '/2aoboripowo5ttacdy1pf5efbqqrvtkikyo0isoe7.jpg',
+      alt: 'Khoảnh khắc nhìn nhau cười rạng rỡ dưới tán cây',
+      caption: 'Ánh nhìn không giấu nổi niềm vui',
+      chapter: 'woodland',
+      chapterLabel: 'Rừng Hoàng Hôn',
+    },
+    {
+      id: 'photo-09',
+      src: '/2aoboripoxnile3zrtxqwtzujobz1pexqp352uyi9.jpg',
+      alt: 'Cặp đôi tựa trán tình tứ bên rừng cọ xanh thẫm',
+      caption: 'Dịu êm giữa khu rừng xanh',
+      chapter: 'woodland',
+      chapterLabel: 'Rừng Hoàng Hôn',
+    },
+    {
+      id: 'photo-01',
+      src: '/2aoboripom9f4bpfjapohvne0tbqow2bgkxxjqyg1.jpg',
+      alt: 'Chân dung toàn thân chú rể vest đen và cô dâu váy trắng cầm hoa lan giữa vườn cọ',
+      caption: 'Dáng vẻ rạng ngời bên nhau',
+      chapter: 'woodland',
+      chapterLabel: 'Rừng Hoàng Hôn',
+    },
+    {
+      id: 'photo-02',
+      src: '/2aoboripooqraeki2elutraqqmefiecvd6wqv18q2.jpg',
+      alt: 'Chân dung cận cảnh cặp đôi mỉm cười tươi tắn giữa hàng cây nắng ấm',
+      caption: 'Nụ cười trong nắng sớm',
+      chapter: 'woodland',
+      chapterLabel: 'Rừng Hoàng Hôn',
+    },
+    {
+      id: 'photo-06',
+      src: '/2aoboripovtzhyyz5rtfqf3ev6u3ffuxn2kg7uhq6.jpg',
+      alt: 'Cặp đôi nắm tay nổi bật với tà váy cưới trắng trên thảm cỏ xanh',
+      caption: 'Tựa vào nhau đi hết đường dài',
+      chapter: 'woodland',
+      chapterLabel: 'Rừng Hoàng Hôn',
+    },
+  ] satisfies WeddingPhoto[],
+
+  giftAccounts: [
+    {
+      id: 'groom',
+      sideLabel: 'Mừng cưới Nhà Trai',
+      roleLabel: 'Chú rể',
+      recipientName: 'Phùng Quang Công',
+      bankName: 'Ngân hàng Vietcombank',
+      bankShortCode: 'VCB',
+      accountNumber: '0123 4567 8901',
+      accountHolder: 'PHUNG QUANG CONG',
+      transferNote: 'Mung cuoi Quang Cong & Nguyen Thi Huyen',
+      qrImageUrl: '',
+      isPlaceholder: true,
+    },
+    {
+      id: 'bride',
+      sideLabel: 'Mừng cưới Nhà Gái',
+      roleLabel: 'Cô dâu',
+      recipientName: 'Nguyễn Thị Huyền',
+      bankName: 'Ngân hàng Techcombank',
+      bankShortCode: 'TCB',
+      accountNumber: '1903 8888 2027',
+      accountHolder: 'NGUYEN THI HUYEN',
+      transferNote: 'Mung cuoi Nguyen Thi Huyen & Quang Cong',
+      qrImageUrl: '',
+      isPlaceholder: true,
+    },
+  ] satisfies BankGiftAccount[],
+
+  initialWishes: [
+    {
+      id: 'wish-init-1',
+      name: 'Gia đình bác Hùng',
+      side: 'Nhà Trai',
+      attendance: 'Chắc chắn tham dự',
+      guestsCount: 4,
+      message:
+        'Chúc hai cháu Quang Công và Nguyễn Thị Huyền trăm năm hạnh phúc, sớm đón tin vui và luôn yêu thương nhau như ngày đầu.',
+      createdAt: '2026-12-10T09:00:00+07:00',
+    },
+    {
+      id: 'wish-init-2',
+      name: 'Nhóm bạn thân đại học',
+      side: 'Nhà Gái',
+      attendance: 'Chắc chắn tham dự',
+      guestsCount: 3,
+      message:
+        'Mùng 1 đầu năm 2027 chắc chắn có mặt đầy đủ để chúc phúc cô dâu Nguyễn Thị Huyền xinh đẹp và chú rể Quang Công nha!',
+      createdAt: '2026-12-11T14:30:00+07:00',
+    },
+  ],
+} as const

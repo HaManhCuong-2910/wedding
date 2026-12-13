@@ -1,0 +1,265 @@
+@import "tailwindcss";
+
+:root {
+  --bg-porcelain: #FBF8F3;
+  --bg-linen: #F2EBE0;
+  --bg-linen-deep: #E8DDD0;
+  --bg-crimson: #6E111E;
+  --bg-crimson-deep: #4A0912;
+  --bg-pine: #16221C;
+  --bg-pine-soft: #1F2F27;
+
+  --ink-primary: #1E1916;
+  --ink-secondary: #554A44;
+  --ink-muted: #6F635B;
+  --ink-on-dark: #FAF5ED;
+  --ink-on-dark-muted: #E2D5C5;
+
+  --accent-crimson: #8A1525;
+  --accent-crimson-hover: #6E111E;
+  --accent-gold: #B38945;
+  --accent-gold-light: #DEC18A;
+  --frost-tint: #D7E3EC;
+
+  --border-subtle: rgba(30, 25, 22, 0.12);
+  --border-gold: rgba(179, 137, 69, 0.36);
+  --border-on-dark: rgba(250, 245, 237, 0.18);
+
+  --shadow-editorial: 0 22px 50px -24px rgba(30, 25, 22, 0.24);
+  --shadow-card: 0 12px 32px -16px rgba(30, 25, 22, 0.14);
+
+  --font-display: 'Brygada 1918', Georgia, 'Times New Roman', serif;
+  --font-body: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+  --font-script: 'Mea Culpa', Georgia, cursive;
+
+  --ease-expo-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-porcelain);
+  color: var(--ink-primary);
+  font-family: var(--font-body);
+  overflow-x: clip;
+  max-width: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--bg-porcelain);
+  color: var(--ink-primary);
+  overflow-x: clip;
+  max-width: 100%;
+  caret-color: var(--accent-crimson);
+}
+
+::selection {
+  background-color: rgba(138, 21, 37, 0.18);
+  color: var(--bg-crimson-deep);
+}
+
+/* Subtle bespoke scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-linen);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(110, 17, 30, 0.34);
+  border-radius: 999px;
+  border: 2px solid var(--bg-linen);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(110, 17, 30, 0.56);
+}
+
+/* Focus visible ring matching our visual world */
+:focus-visible {
+  outline: 2px solid var(--accent-crimson);
+  outline-offset: 3px;
+}
+
+.surface-dark :focus-visible {
+  outline-color: var(--accent-gold-light);
+}
+
+/* Typography helpers */
+.font-display {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.font-script {
+  font-family: var(--font-script);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Fine paper grain texture overlay */
+.paper-grain {
+  background-image: radial-gradient(
+    rgba(30, 25, 22, 0.03) 1px,
+    transparent 0
+  );
+  background-size: 20px 20px;
+}
+
+/* Ornamental botanical hairline */
+.ornament-rule {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+}
+
+.ornament-rule::before,
+.ornament-rule::after {
+  content: '';
+  height: 1px;
+  width: 3.5rem;
+  background: currentColor;
+  opacity: 0.35;
+}
+
+/* =========================================================
+   Scroll Reveal Choreography (visible by default for SSR,
+   crisp GPU-only transitions when scrolling on client)
+   ========================================================= */
+section[id] {
+  scroll-margin-top: 4.75rem;
+}
+
+.reveal-item {
+  will-change: transform, opacity, clip-path;
+  transition:
+    opacity 0.72s var(--ease-expo-out),
+    transform 0.78s var(--ease-expo-out),
+    clip-path 0.95s var(--ease-silk);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal-pending.reveal-up {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+}
+
+.reveal-pending.reveal-left {
+  opacity: 0;
+  transform: translate3d(-28px, 0, 0);
+}
+
+.reveal-pending.reveal-right {
+  opacity: 0;
+  transform: translate3d(28px, 0, 0);
+}
+
+@media (max-width: 1023px) {
+  .reveal-pending.reveal-left,
+  .reveal-pending.reveal-right {
+    transform: translate3d(0, 22px, 0);
+  }
+}
+
+.reveal-pending.reveal-scale {
+  opacity: 0;
+  transform: scale(0.96) translate3d(0, 16px, 0);
+}
+
+.reveal-pending.reveal-curtain {
+  opacity: 0.25;
+  clip-path: inset(10% 0 0 0);
+  transform: scale(1.025);
+}
+
+.reveal-item.is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  clip-path: inset(0 0 0 0);
+}
+
+/* =========================================================
+   Mist Intro Cloud Layers
+   ========================================================= */
+@keyframes mistDriftSlow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1.03);
+  }
+  50% {
+    transform: translate3d(2.5%, -1.5%, 0) scale(1.07);
+  }
+}
+
+@keyframes mistDriftReverse {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1.04);
+  }
+  50% {
+    transform: translate3d(-2.5%, 1.8%, 0) scale(1.08);
+  }
+}
+
+@keyframes sealHalo {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.06);
+  }
+}
+
+.mist-drift-slow {
+  animation: mistDriftSlow 11s ease-in-out infinite;
+}
+
+.mist-drift-reverse {
+  animation: mistDriftReverse 13s ease-in-out infinite;
+}
+
+.seal-halo {
+  animation: sealHalo 3.2s ease-in-out infinite;
+}
+
+/* =========================================================
+   Reduced Motion Respect
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal-item,
+  .reveal-up,
+  .reveal-left,
+  .reveal-right,
+  .reveal-scale,
+  .reveal-curtain {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    clip-path: none !important;
+    transition: none !important;
+  }
+
+  .mist-drift-slow,
+  .mist-drift-reverse,
+  .seal-halo {
+    animation: none !important;
+  }
+}
