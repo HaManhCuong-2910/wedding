@@ -18,13 +18,13 @@ const guestName = computed(() => {
     id="top"
     class="paper-grain relative min-h-[100svh] overflow-hidden bg-[#FBF8F3] pt-16 pb-12 sm:pt-22 lg:flex lg:items-center lg:pt-24 lg:pb-16"
   >
-    <!-- Soft winter morning ambient glow -->
+    <!-- Soft winter morning ambient glow (pure radial gradients, zero blur-3xl filter) -->
     <div
-      class="pointer-events-none absolute -top-24 -left-24 h-96 w-96 rounded-full bg-[#D7E3EC]/40 blur-3xl"
+      class="pointer-events-none absolute -top-24 -left-24 h-96 w-96 rounded-full bg-[radial-gradient(circle,rgba(215,227,236,0.45)_0%,transparent_70%)]"
       aria-hidden="true"
     />
     <div
-      class="pointer-events-none absolute right-0 bottom-0 h-[28rem] w-[28rem] rounded-full bg-[#DEC18A]/18 blur-3xl"
+      class="pointer-events-none absolute right-0 bottom-0 h-[28rem] w-[28rem] rounded-full bg-[radial-gradient(circle,rgba(222,193,138,0.22)_0%,transparent_70%)]"
       aria-hidden="true"
     />
 
@@ -126,11 +126,14 @@ const guestName = computed(() => {
               class="relative overflow-hidden rounded-t-[15.5rem] rounded-b-2xl bg-[#16221C] shadow-[0_28px_60px_-24px_rgba(30,25,22,0.38)]"
             >
               <img
-                :src="WEDDING_DATA.heroPhoto"
+                :src="WEDDING_DATA.heroPhotoThumb"
+                :srcset="`${WEDDING_DATA.heroPhotoThumb} 680w, ${WEDDING_DATA.heroPhoto} 1280w`"
+                sizes="(max-width: 640px) 260px, (max-width: 1024px) 360px, 500px"
                 :alt="WEDDING_DATA.heroPhotoAlt"
-                width="1706"
-                height="2560"
+                width="680"
+                height="1020"
                 fetchpriority="high"
+                decoding="async"
                 class="aspect-[4/4.3] max-h-[34vh] w-full object-cover object-[50%_22%] sm:aspect-[4/4.8] sm:max-h-[44vh] lg:aspect-[2/3] lg:max-h-[76vh] lg:object-top"
               >
               <figcaption

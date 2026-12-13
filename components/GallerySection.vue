@@ -142,15 +142,18 @@ onBeforeUnmount(() => {
         >
           <div class="relative overflow-hidden">
             <img
-              :src="photo.src"
+              :src="photo.thumbSrc"
+              :srcset="`${photo.thumbSrc} 680w, ${photo.src} 1280w`"
+              sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 360px"
               :alt="photo.alt"
-              width="1706"
-              height="2560"
+              width="680"
+              height="1020"
               loading="lazy"
+              decoding="async"
               class="aspect-[2/3] w-full object-cover object-top transition duration-700 ease-out group-hover:scale-[1.035]"
             >
             <span
-              class="absolute top-3.5 right-3.5 flex h-9 w-9 items-center justify-center rounded-full bg-[#1E1916]/65 text-[#FAF5ED] opacity-0 backdrop-blur-xs transition duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
+              class="absolute top-3.5 right-3.5 flex h-9 w-9 items-center justify-center rounded-full bg-[#1E1916]/75 text-[#FAF5ED] opacity-0 transition duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
               aria-hidden="true"
             >
               <Expand class="h-4 w-4" />
@@ -181,7 +184,7 @@ onBeforeUnmount(() => {
       >
         <div
           v-if="currentPhoto && lightboxIndex !== null"
-          class="surface-dark fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#141110]/94 p-4 backdrop-blur-sm sm:p-8"
+          class="surface-dark fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#141110]/96 p-4 sm:backdrop-blur-xs sm:p-8"
           role="dialog"
           aria-modal="true"
           :aria-label="`Đang xem ảnh: ${currentPhoto.caption}`"
@@ -216,6 +219,7 @@ onBeforeUnmount(() => {
             <img
               :src="currentPhoto.src"
               :alt="currentPhoto.alt"
+              decoding="async"
               class="max-h-[76vh] w-auto max-w-full rounded-xl object-contain shadow-2xl"
             >
 

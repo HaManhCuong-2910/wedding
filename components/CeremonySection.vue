@@ -38,7 +38,7 @@ function handleSaveCeremony(ceremony: CeremonyEvent) {
         <p class="mt-4 text-base leading-relaxed text-[#554A44]">
           Hôn lễ được tổ chức vào ngày
           <strong class="font-semibold text-[#6E111E]">01/01/2027</strong>
-          tại cả hai gia đình Bắc Ninh và Lạng Sơn. Kính mong Quý khách sắp xếp
+          tại cả hai gia đình Nhà trai và Nhà gái. Kính mong Quý khách sắp xếp
           thời gian chung vui cùng gia đình.
         </p>
       </div>

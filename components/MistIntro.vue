@@ -7,14 +7,16 @@ const props = defineProps<{
 }>()
 
 const emit = defineEmits<{
+  (e: 'parting'): void
   (e: 'opened'): void
   (e: 'user-interact'): void
 }>()
 
-type Stage = 'enter' | 'wave' | 'meet' | 'parting' | 'gone'
-const stage = ref<Stage>('enter')
+type Stage = 'ready' | 'enter' | 'wave' | 'meet' | 'parting' | 'gone'
+const stage = ref<Stage>('ready')
 
-const timers: ReturnType<typeof setTimeout>[] = []
+let timers: ReturnType<typeof setTimeout>[] = []
+let rafIds: number[] = []
 
 // Deterministic stardust positions so SSR & client match with zero hydration drift
 const stardust = [
@@ -61,14 +63,27 @@ const celebrationSparkles = [
 ] as const
 
 function clearAllTimers() {
-  while (timers.length) {
-    const id = timers.pop()
-    if (id) clearTimeout(id)
+  for (const id of timers) {
+    clearTimeout(id)
   }
+  timers = []
+
+  for (const id of rafIds) {
+    cancelAnimationFrame(id)
+  }
+  rafIds = []
 }
 
 function schedule(fn: () => void, ms: number) {
   timers.push(setTimeout(fn, ms))
+}
+
+function scheduleRaf(fn: () => void) {
+  const id = requestAnimationFrame(() => {
+    rafIds = rafIds.filter((item) => item !== id)
+    fn()
+  })
+  rafIds.push(id)
 }
 
 function triggerOpen(fromUser = false) {
@@ -78,47 +93,64 @@ function triggerOpen(fromUser = false) {
   if (stage.value === 'parting' || stage.value === 'gone') return
   clearAllTimers()
   stage.value = 'parting'
+  emit('parting')
   schedule(() => {
     stage.value = 'gone'
     emit('opened')
-  }, 1250)
+  }, 1400)
 }
 
 function startSequence(isReplay = false) {
   clearAllTimers()
   if (typeof window === 'undefined') return
 
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  const hasSectionHash =
-    !isReplay && Boolean(window.location.hash) && window.location.hash !== '#top'
-
-  if (prefersReduced || hasSectionHash) {
+  const skipIntro =
+    !isReplay && new URLSearchParams(window.location.search).get('skipIntro') === '1'
+  if (skipIntro) {
     stage.value = 'gone'
+    emit('parting')
     emit('opened')
     return
   }
 
-  // Act 1: Chibi couple hops enthusiastically onto stage
-  stage.value = 'enter'
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (prefersReduced) {
+    // Keep a calm static welcoming scene rather than flashing/closing immediately on mount
+    stage.value = 'meet'
+    schedule(() => {
+      triggerOpen(false)
+    }, 11500)
+    return
+  }
+
+  // Paint initial off-stage pose cleanly before triggering Act 1 transition
+  stage.value = 'ready'
+  scheduleRaf(() => {
+    scheduleRaf(() => {
+      if (stage.value === 'ready') {
+        stage.value = 'enter'
+      }
+    })
+  })
 
   // Act 2: Pause to greet guests with speech bubbles & articulated waving hands
   schedule(() => {
-    if (stage.value === 'enter') {
+    if (stage.value === 'enter' || stage.value === 'ready') {
       stage.value = 'wave'
     }
-  }, 1150)
+  }, 1650)
 
-  // Act 3: Couple runs together, celebrates with a synchronized joyful jump & heart shower
+  // Act 3: Couple runs smoothly together, celebrates with a joyful jump & heart shower
   schedule(() => {
     if (stage.value === 'wave' || stage.value === 'enter') {
       stage.value = 'meet'
     }
-  }, 2550)
+  }, 4300)
 
-  // Act 4: Automatically part crimson velvet curtains to reveal the wedding invitation
+  // Act 4: Automatically part crimson velvet curtains after giving guests time to enjoy the couple
   schedule(() => {
     triggerOpen(false)
-  }, 5600)
+  }, 11500)
 }
 
 onMounted(() => {
@@ -207,7 +239,7 @@ onBeforeUnmount(() => {
           </div>
 
           <div class="copy-meet absolute inset-0 flex flex-col items-center justify-center transition-all duration-500">
-            <p class="font-display text-xl font-semibold text-[#FAF5ED] drop-shadow-[0_4px_16px_rgba(0,0,0,0.35)] sm:text-3xl">
+            <p class="font-display text-xl font-semibold text-[#FAF5ED] sm:text-3xl">
               Hân hoan đón chào Quý khách
             </p>
             <p class="mt-1 text-[11px] tracking-[0.1em] text-[#E8C882] uppercase sm:text-sm sm:tracking-[0.14em]">
@@ -222,9 +254,9 @@ onBeforeUnmount(() => {
           title="Chạm để mở thiệp cưới"
           @click="triggerOpen(true)"
         >
-          <!-- Warm golden halo glow blooming behind the couple during celebration -->
+          <!-- Pure CSS radial golden halo glow (zero expensive blur filters during motion) -->
           <div
-            class="couple-halo pointer-events-none absolute bottom-4 left-1/2 h-44 w-56 -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(232,200,130,0.34)_0%,rgba(242,125,147,0.16)_48%,transparent_72%)] blur-xl sm:h-72 sm:w-88"
+            class="couple-halo pointer-events-none absolute bottom-1 left-1/2 h-52 w-72 -translate-x-1/2 rounded-full sm:h-80 sm:w-[440px]"
             aria-hidden="true"
           />
 
@@ -234,8 +266,8 @@ onBeforeUnmount(() => {
             aria-hidden="true"
           >
             <!-- Central glowing heart badge -->
-            <div class="center-heart-pop flex h-12 w-12 items-center justify-center rounded-full bg-[#FAF5ED]/16 backdrop-blur-xs sm:h-14 sm:w-14">
-              <Heart class="h-7 w-7 fill-[#F27D93] text-[#FFE5EC] drop-shadow-[0_0_12px_rgba(242,125,147,0.75)] sm:h-8 sm:w-8" />
+            <div class="center-heart-pop flex h-12 w-12 items-center justify-center rounded-full border border-[#FFE5EC]/30 bg-[#FAF5ED]/20 shadow-[0_0_24px_rgba(242,125,147,0.45)] sm:h-14 sm:w-14">
+              <Heart class="h-7 w-7 fill-[#F27D93] text-[#FFE5EC] sm:h-8 sm:w-8" />
             </div>
 
             <!-- Radiating floating mini hearts -->
@@ -279,103 +311,123 @@ onBeforeUnmount(() => {
             </svg>
           </div>
 
-          <!-- BRIDE (Nguyễn Thị Huyền) — enters hopping from left, waves, jumps & leans in -->
+          <!-- BRIDE (Nguyễn Thị Huyền) — nested single-purpose GPU transform rig -->
           <div class="character-actor actor-bride group relative z-10 flex flex-col items-center">
-            <!-- Cute speech bubble -->
-            <div class="speech-bubble bubble-bride mb-1 max-w-[148px] truncate rounded-full border border-[#DEC18A]/55 bg-[#FAF5ED] px-2.5 py-0.5 text-[10px] font-medium text-[#6E111E] shadow-md sm:mb-1.5 sm:max-w-none sm:px-3.5 sm:py-1 sm:text-xs">
-              <span>Chào bạn tới dự!</span>
+            <div class="actor-hop hop-bride flex flex-col items-center">
+              <!-- Cute speech bubble -->
+              <div class="speech-bubble bubble-bride mb-1 max-w-[148px] truncate rounded-full border border-[#DEC18A]/55 bg-[#FAF5ED] px-2.5 py-0.5 text-[10px] font-medium text-[#6E111E] shadow-md sm:mb-1.5 sm:max-w-none sm:px-3.5 sm:py-1 sm:text-xs">
+                <span>Chào bạn tới dự!</span>
+              </div>
+
+              <div class="actor-lean lean-bride">
+                <div class="character-rig rig-bride relative aspect-[519/978] h-[155px] max-w-[44vw] transition-transform duration-300 group-hover:scale-[1.03] sm:h-[255px] sm:max-w-none md:h-[285px]">
+                  <img
+                    src="/intro-bride-base.webp"
+                    alt="Nhân vật chibi 3D cô dâu Nguyễn Thị Huyền mặc váy cưới trắng"
+                    width="519"
+                    height="978"
+                    loading="eager"
+                    fetchpriority="high"
+                    decoding="async"
+                    class="pointer-events-none block h-full w-full select-none object-contain"
+                  >
+                  <img
+                    src="/intro-bride-hand.webp"
+                    alt=""
+                    aria-hidden="true"
+                    width="519"
+                    height="978"
+                    loading="eager"
+                    fetchpriority="high"
+                    decoding="async"
+                    class="articulated-hand bride-hand pointer-events-none absolute inset-0 h-full w-full select-none object-contain"
+                  >
+
+                  <!-- Fingertip SVG glints pulsing while bride waves -->
+                  <svg
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                    class="hand-sparkle hand-sparkle-1 pointer-events-none absolute top-[25%] right-[1%] h-3.5 w-3.5 text-[#F5DFB0] sm:h-4 sm:w-4"
+                    fill="currentColor"
+                  >
+                    <path d="M12 2L14.3 9.7L22 12L14.3 14.3L12 22L9.7 14.3L2 12L9.7 9.7L12 2Z" />
+                  </svg>
+                  <svg
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                    class="hand-sparkle hand-sparkle-2 pointer-events-none absolute top-[21%] right-[9%] h-2.5 w-2.5 text-[#FFE5EC] sm:h-3 sm:w-3"
+                    fill="currentColor"
+                  >
+                    <path d="M12 2L14.3 9.7L22 12L14.3 14.3L12 22L9.7 14.3L2 12L9.7 9.7L12 2Z" />
+                  </svg>
+                </div>
+              </div>
             </div>
 
-            <div class="character-rig rig-bride relative aspect-[519/978] h-[155px] max-w-[44vw] transition-transform duration-300 group-hover:scale-[1.04] drop-shadow-[0_14px_22px_rgba(32,3,8,0.45)] sm:h-[255px] sm:max-w-none md:h-[285px]">
-              <img
-                src="/intro-bride-base.png"
-                alt="Nhân vật chibi 3D cô dâu Nguyễn Thị Huyền mặc váy cưới trắng"
-                width="519"
-                height="978"
-                class="pointer-events-none block h-full w-full select-none object-contain"
-              >
-              <img
-                src="/intro-bride-hand.png"
-                alt=""
-                aria-hidden="true"
-                width="519"
-                height="978"
-                class="articulated-hand bride-hand pointer-events-none absolute inset-0 h-full w-full select-none object-contain"
-              >
-
-              <!-- Fingertip SVG glints pulsing while bride waves -->
-              <svg
-                viewBox="0 0 24 24"
-                aria-hidden="true"
-                class="hand-sparkle hand-sparkle-1 pointer-events-none absolute top-[25%] right-[1%] h-3.5 w-3.5 text-[#F5DFB0] sm:h-4 sm:w-4"
-                fill="currentColor"
-              >
-                <path d="M12 2L14.3 9.7L22 12L14.3 14.3L12 22L9.7 14.3L2 12L9.7 9.7L12 2Z" />
-              </svg>
-              <svg
-                viewBox="0 0 24 24"
-                aria-hidden="true"
-                class="hand-sparkle hand-sparkle-2 pointer-events-none absolute top-[21%] right-[9%] h-2.5 w-2.5 text-[#FFE5EC] sm:h-3 sm:w-3"
-                fill="currentColor"
-              >
-                <path d="M12 2L14.3 9.7L22 12L14.3 14.3L12 22L9.7 14.3L2 12L9.7 9.7L12 2Z" />
-              </svg>
-            </div>
-
-            <!-- Reactive ground shadow synced with Bride hops -->
+            <!-- Soft radial ground shadow synced with Bride hops (zero blur filter) -->
             <div
-              class="actor-shadow shadow-bride pointer-events-none -mt-1.5 h-3.5 w-20 rounded-full bg-[#2A040A]/65 blur-[5px] sm:-mt-2 sm:h-4 sm:w-32 sm:blur-[7px]"
+              class="actor-shadow shadow-bride pointer-events-none -mt-1.5 h-3.5 w-20 rounded-full sm:-mt-2 sm:h-4 sm:w-32"
               aria-hidden="true"
             />
           </div>
 
-          <!-- GROOM (Phùng Quang Công) — enters hopping from right, waves, jumps & leans in -->
+          <!-- GROOM (Phùng Quang Công) — nested single-purpose GPU transform rig -->
           <div class="character-actor actor-groom group relative z-10 flex flex-col items-center">
-            <!-- Cute speech bubble -->
-            <div class="speech-bubble bubble-groom mb-1 max-w-[148px] truncate rounded-full border border-[#DEC18A]/55 bg-[#FAF5ED] px-2.5 py-0.5 text-[10px] font-medium text-[#6E111E] shadow-md sm:mb-1.5 sm:max-w-none sm:px-3.5 sm:py-1 sm:text-xs">
-              <span>Tụi mình cưới rồi!</span>
+            <div class="actor-hop hop-groom flex flex-col items-center">
+              <!-- Cute speech bubble -->
+              <div class="speech-bubble bubble-groom mb-1 max-w-[148px] truncate rounded-full border border-[#DEC18A]/55 bg-[#FAF5ED] px-2.5 py-0.5 text-[10px] font-medium text-[#6E111E] shadow-md sm:mb-1.5 sm:max-w-none sm:px-3.5 sm:py-1 sm:text-xs">
+                <span>Tụi mình cưới rồi!</span>
+              </div>
+
+              <div class="actor-lean lean-groom">
+                <div class="character-rig rig-groom relative aspect-[431/990] h-[155px] max-w-[44vw] transition-transform duration-300 group-hover:scale-[1.03] sm:h-[255px] sm:max-w-none md:h-[285px]">
+                  <!-- Groom's waving hand renders BEHIND cuff/jacket so rotated wrist glides seamlessly -->
+                  <img
+                    src="/intro-groom-hand.webp"
+                    alt=""
+                    aria-hidden="true"
+                    width="431"
+                    height="990"
+                    loading="eager"
+                    fetchpriority="high"
+                    decoding="async"
+                    class="articulated-hand groom-hand pointer-events-none absolute inset-0 h-full w-full select-none object-contain"
+                  >
+                  <img
+                    src="/intro-groom-base.webp"
+                    alt="Nhân vật chibi 3D chú rể Phùng Quang Công mặc vest đen đeo kính tròn"
+                    width="431"
+                    height="990"
+                    loading="eager"
+                    fetchpriority="high"
+                    decoding="async"
+                    class="pointer-events-none relative block h-full w-full select-none object-contain"
+                  >
+
+                  <!-- Fingertip SVG glints pulsing while groom waves -->
+                  <svg
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                    class="hand-sparkle hand-sparkle-1 pointer-events-none absolute top-[29%] left-[1%] h-3.5 w-3.5 text-[#F5DFB0] sm:h-4 sm:w-4"
+                    fill="currentColor"
+                  >
+                    <path d="M12 2L14.3 9.7L22 12L14.3 14.3L12 22L9.7 14.3L2 12L9.7 9.7L12 2Z" />
+                  </svg>
+                  <svg
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                    class="hand-sparkle hand-sparkle-2 pointer-events-none absolute top-[25%] left-[9%] h-2.5 w-2.5 text-[#FFE5EC] sm:h-3 sm:w-3"
+                    fill="currentColor"
+                  >
+                    <path d="M12 2L14.3 9.7L22 12L14.3 14.3L12 22L9.7 14.3L2 12L9.7 9.7L12 2Z" />
+                  </svg>
+                </div>
+              </div>
             </div>
 
-            <div class="character-rig rig-groom relative aspect-[431/990] h-[155px] max-w-[44vw] transition-transform duration-300 group-hover:scale-[1.04] drop-shadow-[0_14px_22px_rgba(32,3,8,0.45)] sm:h-[255px] sm:max-w-none md:h-[285px]">
-              <!-- Groom's waving hand renders BEHIND cuff/jacket so rotated wrist glides seamlessly -->
-              <img
-                src="/intro-groom-hand.png"
-                alt=""
-                aria-hidden="true"
-                width="431"
-                height="990"
-                class="articulated-hand groom-hand pointer-events-none absolute inset-0 h-full w-full select-none object-contain"
-              >
-              <img
-                src="/intro-groom-base.png"
-                alt="Nhân vật chibi 3D chú rể Phùng Quang Công mặc vest đen đeo kính tròn"
-                width="431"
-                height="990"
-                class="pointer-events-none relative block h-full w-full select-none object-contain"
-              >
-
-              <!-- Fingertip SVG glints pulsing while groom waves -->
-              <svg
-                viewBox="0 0 24 24"
-                aria-hidden="true"
-                class="hand-sparkle hand-sparkle-1 pointer-events-none absolute top-[29%] left-[1%] h-3.5 w-3.5 text-[#F5DFB0] sm:h-4 sm:w-4"
-                fill="currentColor"
-              >
-                <path d="M12 2L14.3 9.7L22 12L14.3 14.3L12 22L9.7 14.3L2 12L9.7 9.7L12 2Z" />
-              </svg>
-              <svg
-                viewBox="0 0 24 24"
-                aria-hidden="true"
-                class="hand-sparkle hand-sparkle-2 pointer-events-none absolute top-[25%] left-[9%] h-2.5 w-2.5 text-[#FFE5EC] sm:h-3 sm:w-3"
-                fill="currentColor"
-              >
-                <path d="M12 2L14.3 9.7L22 12L14.3 14.3L12 22L9.7 14.3L2 12L9.7 9.7L12 2Z" />
-              </svg>
-            </div>
-
-            <!-- Reactive ground shadow synced with Groom hops -->
+            <!-- Soft radial ground shadow synced with Groom hops (zero blur filter) -->
             <div
-              class="actor-shadow shadow-groom pointer-events-none -mt-1.5 h-3.5 w-16 rounded-full bg-[#2A040A]/65 blur-[5px] sm:-mt-2 sm:h-4 sm:w-28 sm:blur-[7px]"
+              class="actor-shadow shadow-groom pointer-events-none -mt-1.5 h-3.5 w-16 rounded-full sm:-mt-2 sm:h-4 sm:w-28"
               aria-hidden="true"
             />
           </div>
@@ -448,8 +500,8 @@ onBeforeUnmount(() => {
 .curtain-half {
   background: linear-gradient(160deg, #741220 0%, #580C17 55%, #3E0710 100%);
   transition:
-    transform 1.15s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.9s ease 0.25s;
+    transform 1.3s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.95s ease 0.3s;
   will-change: transform, opacity;
 }
 
@@ -488,7 +540,7 @@ onBeforeUnmount(() => {
 .stage-parting .intro-copy-wrap,
 .stage-parting .intro-footer {
   opacity: 0;
-  transform: scale(0.96);
+  transform: scale3d(0.96, 0.96, 1);
   transition:
     opacity 0.55s ease,
     transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
@@ -501,11 +553,11 @@ onBeforeUnmount(() => {
   0%,
   100% {
     opacity: 0.2;
-    transform: scale(0.75);
+    transform: scale3d(0.75, 0.75, 1);
   }
   50% {
     opacity: 0.9;
-    transform: scale(1.25);
+    transform: scale3d(1.25, 1.25, 1);
   }
 }
 
@@ -518,18 +570,18 @@ onBeforeUnmount(() => {
    ========================================================= */
 .copy-meet {
   opacity: 0;
-  transform: translateY(10px) scale(0.96);
+  transform: translate3d(0, 10px, 0) scale3d(0.96, 0.96, 1);
 }
 
 .stage-meet .copy-enter,
 .stage-parting .copy-enter {
   opacity: 0;
-  transform: translateY(-10px);
+  transform: translate3d(0, -10px, 0);
 }
 
 .stage-meet .copy-meet {
   opacity: 1;
-  transform: translateY(0) scale(1);
+  transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
 }
 
 .stage-parting .copy-meet {
@@ -537,28 +589,35 @@ onBeforeUnmount(() => {
 }
 
 /* =========================================================
-   Center Stage Golden Halo (blooms in Meet Act)
+   Center Stage Golden Halo (pure gradient, zero blur filter)
    ========================================================= */
 @keyframes haloGlow {
   0%,
   100% {
     opacity: 0.72;
-    transform: translateX(-50%) scale(0.96);
+    transform: translate3d(-50%, 0, 0) scale3d(0.96, 0.96, 1);
   }
   50% {
     opacity: 1;
-    transform: translateX(-50%) scale(1.06);
+    transform: translate3d(-50%, 0, 0) scale3d(1.06, 1.06, 1);
   }
 }
 
 .couple-halo {
+  background: radial-gradient(
+    circle,
+    rgba(232, 200, 130, 0.32) 0%,
+    rgba(242, 125, 147, 0.14) 44%,
+    transparent 72%
+  );
   opacity: 0;
-  transition: opacity 0.7s ease-out;
+  transition: opacity 0.75s ease-out;
+  will-change: transform, opacity;
 }
 
 .stage-meet .couple-halo {
   opacity: 1;
-  animation: haloGlow 2.4s ease-in-out infinite;
+  animation: haloGlow 2.8s ease-in-out infinite;
 }
 
 .stage-parting .couple-halo {
@@ -566,203 +625,232 @@ onBeforeUnmount(() => {
 }
 
 /* =========================================================
-   Act 1: Hopping Entrance Choreography (0 -> 1.15s)
+   1. Horizontal Position Layer (.character-actor)
    ========================================================= */
-@keyframes hopStepLeft {
-  0% {
-    opacity: 0;
-    transform: translate3d(var(--enter-start-x), 0, 0) scale(0.88) rotate(-4deg);
-  }
-  18% {
-    opacity: 1;
-    transform: translate3d(calc(var(--enter-start-x) * 0.68), var(--hop-peak), 0) scale(0.96) rotate(3deg);
-  }
-  34% {
-    transform: translate3d(calc(var(--enter-start-x) * 0.45), 2px, 0) scaleX(1.03) scaleY(0.94) rotate(-2deg);
-  }
-  54% {
-    transform: translate3d(calc(var(--enter-start-x) * 0.25), calc(var(--hop-peak) * 0.78), 0) scale(0.98) rotate(3deg);
-  }
-  70% {
-    transform: translate3d(calc(var(--enter-x) * 1.12), 2px, 0) scaleX(1.02) scaleY(0.95) rotate(-1.5deg);
-  }
-  85% {
-    transform: translate3d(var(--enter-x), calc(var(--hop-peak) * 0.4), 0) scale(1.0) rotate(1.5deg);
-  }
-  100% {
-    opacity: 1;
-    transform: translate3d(var(--enter-x), 0, 0) scale(1) rotate(0deg);
-  }
-}
-
-@keyframes hopStepRight {
-  0% {
-    opacity: 0;
-    transform: translate3d(var(--enter-start-x), 0, 0) scale(0.88) rotate(4deg);
-  }
-  18% {
-    opacity: 1;
-    transform: translate3d(calc(var(--enter-start-x) * 0.68), var(--hop-peak), 0) scale(0.96) rotate(-3deg);
-  }
-  34% {
-    transform: translate3d(calc(var(--enter-start-x) * 0.45), 2px, 0) scaleX(1.03) scaleY(0.94) rotate(2deg);
-  }
-  54% {
-    transform: translate3d(calc(var(--enter-start-x) * 0.25), calc(var(--hop-peak) * 0.78), 0) scale(0.98) rotate(-3deg);
-  }
-  70% {
-    transform: translate3d(calc(var(--enter-x) * 1.12), 2px, 0) scaleX(1.02) scaleY(0.95) rotate(1.5deg);
-  }
-  85% {
-    transform: translate3d(var(--enter-x), calc(var(--hop-peak) * 0.4), 0) scale(1.0) rotate(-1.5deg);
-  }
-  100% {
-    opacity: 1;
-    transform: translate3d(var(--enter-x), 0, 0) scale(1) rotate(0deg);
-  }
-}
-
 .character-actor {
   will-change: transform, opacity;
-  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+  backface-visibility: hidden;
+  transition:
+    transform 1.35s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.65s ease-out;
 }
 
-.stage-enter .actor-bride {
-  animation: hopStepLeft 1.12s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+.stage-ready .actor-bride,
+.stage-ready .actor-groom {
+  opacity: 0;
+  transform: translate3d(var(--enter-start-x), 0, 0);
+}
+
+.stage-enter .actor-bride,
+.stage-wave .actor-bride {
+  opacity: 1;
+  transform: translate3d(var(--enter-x), 0, 0);
+}
+
+.stage-enter .actor-groom,
+.stage-wave .actor-groom {
+  opacity: 1;
+  transform: translate3d(var(--enter-x), 0, 0);
 }
 
 .stage-enter .actor-groom {
-  animation: hopStepRight 1.12s cubic-bezier(0.22, 1, 0.36, 1) 70ms forwards;
+  transition-delay: 75ms;
+}
+
+.stage-meet .actor-bride,
+.stage-meet .actor-groom {
+  opacity: 1;
+  transform: translate3d(var(--meet-x), 0, 0);
+  transition:
+    transform 1.05s cubic-bezier(0.37, 0, 0.23, 1),
+    opacity 0.6s ease;
+}
+
+.stage-parting .actor-bride {
+  opacity: 0;
+  transform: translate3d(calc(var(--meet-x) - 16%), -8px, 0) scale3d(0.96, 0.96, 1);
+  transition:
+    transform 0.95s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.7s ease;
+}
+
+.stage-parting .actor-groom {
+  opacity: 0;
+  transform: translate3d(calc(var(--meet-x) + 16%), -8px, 0) scale3d(0.96, 0.96, 1);
+  transition:
+    transform 0.95s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.7s ease;
 }
 
 /* =========================================================
-   Act 2: Stand Ready & Cheerful Sway (1.15s -> 2.55s)
+   2. Vertical Physics Hops Layer (.actor-hop) — True Gravity Curves
    ========================================================= */
-.stage-wave .actor-bride {
-  transform: translate3d(var(--enter-x), 0, 0);
+.actor-hop {
+  will-change: transform;
+  backface-visibility: hidden;
 }
 
-.stage-wave .actor-groom {
-  transform: translate3d(var(--enter-x), 0, 0);
-}
-
-@keyframes rigIdleWaveLeft {
-  0%,
-  100% {
-    transform: translateY(0) rotate(0deg) scale(1);
+@keyframes enterWalkHop {
+  0% {
+    transform: translate3d(0, 0, 0);
+    animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
   }
-  25% {
-    transform: translateY(-5px) rotate(-2.4deg) scaleY(1.015);
+  24% {
+    transform: translate3d(0, var(--hop-peak), 0);
+    animation-timing-function: cubic-bezier(0.55, 0.06, 0.68, 0.19);
   }
   50% {
-    transform: translateY(0) rotate(1.8deg) scaleX(1.02) scaleY(0.985);
+    transform: translate3d(0, 0, 0);
+    animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
   }
-  75% {
-    transform: translateY(-4px) rotate(-1.8deg) scaleY(1.01);
+  72% {
+    transform: translate3d(0, calc(var(--hop-peak) * 0.72), 0);
+    animation-timing-function: cubic-bezier(0.55, 0.06, 0.68, 0.19);
   }
-}
-
-@keyframes rigIdleWaveRight {
-  0%,
   100% {
-    transform: translateY(0) rotate(0deg) scale(1);
-  }
-  25% {
-    transform: translateY(-5px) rotate(2.4deg) scaleY(1.015);
-  }
-  50% {
-    transform: translateY(0) rotate(-1.8deg) scaleX(1.02) scaleY(0.985);
-  }
-  75% {
-    transform: translateY(-4px) rotate(1.8deg) scaleY(1.01);
+    transform: translate3d(0, 0, 0);
   }
 }
 
-.stage-wave .rig-bride {
-  animation: rigIdleWaveLeft 1.15s ease-in-out infinite;
-  transform-origin: bottom center;
+@keyframes meetJoyHop {
+  0% {
+    transform: translate3d(0, 0, 0);
+    animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  44% {
+    transform: translate3d(0, var(--jump-peak), 0);
+    animation-timing-function: cubic-bezier(0.55, 0.06, 0.68, 0.19);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
 }
 
-.stage-wave .rig-groom {
-  animation: rigIdleWaveRight 1.15s ease-in-out 100ms infinite;
-  transform-origin: bottom center;
+.stage-enter .hop-bride {
+  animation: enterWalkHop 1.25s linear forwards;
+}
+
+.stage-enter .hop-groom {
+  animation: enterWalkHop 1.25s linear 75ms forwards;
+}
+
+.stage-meet .hop-bride {
+  animation: meetJoyHop 0.86s linear 0.62s 1;
+}
+
+.stage-meet .hop-groom {
+  animation: meetJoyHop 0.86s linear 0.68s 1;
 }
 
 /* =========================================================
-   Articulated Waving Hands & Wrist Pivots
+   3. Affectionate Lean Layer (.actor-lean) — Smooth Transition
+   ========================================================= */
+.actor-lean {
+  transform-origin: bottom center;
+  transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.stage-meet .lean-bride {
+  transform: rotate(2.4deg);
+}
+
+.stage-meet .lean-groom {
+  transform: rotate(-2.4deg);
+}
+
+/* =========================================================
+   4. Continuous Idle Life Layer (.character-rig) — Zero Reset Across Stages
+   ========================================================= */
+.character-rig {
+  transform-origin: bottom center;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+@keyframes gentleSwayBride {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-0.8deg);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0) rotate(1.1deg);
+  }
+}
+
+@keyframes gentleSwayGroom {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0.8deg);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0) rotate(-1.1deg);
+  }
+}
+
+.stage-enter .rig-bride,
+.stage-wave .rig-bride,
+.stage-meet .rig-bride,
+.stage-parting .rig-bride {
+  animation: gentleSwayBride 2.8s ease-in-out infinite;
+}
+
+.stage-enter .rig-groom,
+.stage-wave .rig-groom,
+.stage-meet .rig-groom,
+.stage-parting .rig-groom {
+  animation: gentleSwayGroom 2.8s ease-in-out 220ms infinite;
+}
+
+/* =========================================================
+   5. Continuous Seamless Wrist Wave (.bride-hand / .groom-hand)
    ========================================================= */
 .bride-hand {
   transform-origin: 85.2% 39.5%;
   will-change: transform;
+  backface-visibility: hidden;
 }
 
 .groom-hand {
   transform-origin: 15.8% 41.9%;
   will-change: transform;
+  backface-visibility: hidden;
 }
 
-/* Bride hand wave arc kept inside (-12deg..+8deg) seamless veil/wrist range */
+/* Seamless continuous sine-like wrist sweep inside defect-free angle ranges */
 @keyframes waveHandBride {
   0%,
   100% {
-    transform: rotate(0deg);
+    transform: rotate(2deg);
   }
-  18% {
-    transform: rotate(-12deg);
-  }
-  36% {
-    transform: rotate(7deg);
-  }
-  54% {
+  50% {
     transform: rotate(-11deg);
-  }
-  72% {
-    transform: rotate(6deg);
-  }
-  88% {
-    transform: rotate(-8deg);
   }
 }
 
-/* Groom hand wave arc kept inside (-6deg..+14deg) seamless cuff/wrist range */
 @keyframes waveHandGroom {
   0%,
   100% {
-    transform: rotate(0deg);
+    transform: rotate(-2deg);
   }
-  18% {
-    transform: rotate(13deg);
-  }
-  36% {
-    transform: rotate(-5deg);
-  }
-  54% {
+  50% {
     transform: rotate(12deg);
-  }
-  72% {
-    transform: rotate(-4deg);
-  }
-  88% {
-    transform: rotate(9deg);
   }
 }
 
 .stage-enter .bride-hand,
-.stage-wave .bride-hand {
-  animation: waveHandBride 0.95s ease-in-out infinite;
+.stage-wave .bride-hand,
+.stage-meet .bride-hand,
+.stage-parting .bride-hand {
+  animation: waveHandBride 1.35s ease-in-out infinite;
 }
 
 .stage-enter .groom-hand,
-.stage-wave .groom-hand {
-  animation: waveHandGroom 0.95s ease-in-out 90ms infinite;
-}
-
-.stage-meet .bride-hand {
-  animation: waveHandBride 1.15s ease-in-out infinite;
-}
-
-.stage-meet .groom-hand {
-  animation: waveHandGroom 1.15s ease-in-out 90ms infinite;
+.stage-wave .groom-hand,
+.stage-meet .groom-hand,
+.stage-parting .groom-hand {
+  animation: waveHandGroom 1.35s ease-in-out 120ms infinite;
 }
 
 /* Fingertip SVG sparkles while greeting & celebrating */
@@ -770,198 +858,106 @@ onBeforeUnmount(() => {
   0%,
   100% {
     opacity: 0.15;
-    transform: scale(0.65) rotate(0deg);
+    transform: scale3d(0.65, 0.65, 1) rotate(0deg);
   }
-  45% {
+  50% {
     opacity: 1;
-    transform: scale(1.22) rotate(28deg);
-  }
-  70% {
-    opacity: 0.45;
-    transform: scale(0.88) rotate(50deg);
+    transform: scale3d(1.18, 1.18, 1) rotate(28deg);
   }
 }
 
 .hand-sparkle {
   opacity: 0;
-  transition: opacity 0.35s ease;
+  transition: opacity 0.4s ease;
+  will-change: transform, opacity;
 }
 
 .stage-wave .hand-sparkle-1,
 .stage-meet .hand-sparkle-1 {
-  animation: sparkleTwinkle 1.05s ease-in-out infinite;
+  animation: sparkleTwinkle 1.35s ease-in-out infinite;
 }
 
 .stage-wave .hand-sparkle-2,
 .stage-meet .hand-sparkle-2 {
-  animation: sparkleTwinkle 1.05s ease-in-out 340ms infinite;
+  animation: sparkleTwinkle 1.35s ease-in-out 380ms infinite;
 }
 
 /* =========================================================
-   Act 3: Meet Together, Joyful Celebration Jump & Sway
+   6. Soft Radial Ground Shadows Synced With Gravity Hops
    ========================================================= */
-@keyframes meetApproachLeft {
-  0% {
-    transform: translate3d(var(--enter-x), 0, 0);
-  }
-  42% {
-    transform: translate3d(calc((var(--enter-x) + var(--meet-x)) * 0.5), var(--hop-peak), 0);
-  }
-  78% {
-    transform: translate3d(var(--meet-x), 0, 0);
-  }
-  100% {
-    transform: translate3d(var(--meet-x), 0, 0);
-  }
+.actor-shadow {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(24, 2, 6, 0.62) 0%,
+    rgba(24, 2, 6, 0.24) 50%,
+    transparent 74%
+  );
+  will-change: transform, opacity;
+  transition: opacity 0.55s ease;
 }
 
-@keyframes meetApproachRight {
+@keyframes shadowWalkHop {
   0% {
-    transform: translate3d(var(--enter-x), 0, 0);
+    opacity: 0.82;
+    transform: scale3d(1, 1, 1);
+    animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
   }
-  42% {
-    transform: translate3d(calc((var(--enter-x) + var(--meet-x)) * 0.5), var(--hop-peak), 0);
-  }
-  78% {
-    transform: translate3d(var(--meet-x), 0, 0);
-  }
-  100% {
-    transform: translate3d(var(--meet-x), 0, 0);
-  }
-}
-
-@keyframes celebrationJump {
-  0% {
-    transform: translateY(0) scaleX(1.04) scaleY(0.95) rotate(0deg);
-  }
-  38% {
-    transform: translateY(var(--jump-peak)) scaleX(0.97) scaleY(1.04) rotate(0deg);
-  }
-  65% {
-    transform: translateY(2px) scaleX(1.04) scaleY(0.94) rotate(0deg);
-  }
-  84% {
-    transform: translateY(-6px) scaleX(0.99) scaleY(1.015) rotate(0deg);
-  }
-  100% {
-    transform: translateY(0) scale(1) rotate(0deg);
-  }
-}
-
-@keyframes affectionateSwayLeft {
-  0%,
-  100% {
-    transform: translateY(0) rotate(2deg) scale(1);
+  24% {
+    opacity: 0.38;
+    transform: scale3d(0.72, 0.72, 1);
+    animation-timing-function: cubic-bezier(0.55, 0.06, 0.68, 0.19);
   }
   50% {
-    transform: translateY(-5px) rotate(3.8deg) scale(1.015);
+    opacity: 0.86;
+    transform: scale3d(1.04, 1.04, 1);
+    animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
   }
-}
-
-@keyframes affectionateSwayRight {
-  0%,
-  100% {
-    transform: translateY(0) rotate(-2deg) scale(1);
+  72% {
+    opacity: 0.46;
+    transform: scale3d(0.78, 0.78, 1);
+    animation-timing-function: cubic-bezier(0.55, 0.06, 0.68, 0.19);
   }
-  50% {
-    transform: translateY(-5px) rotate(-3.8deg) scale(1.015);
-  }
-}
-
-.stage-meet .actor-bride {
-  transform: translate3d(var(--meet-x), 0, 0);
-  animation: meetApproachLeft 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.stage-meet .actor-groom {
-  transform: translate3d(var(--meet-x), 0, 0);
-  animation: meetApproachRight 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.stage-meet .rig-bride {
-  transform-origin: bottom center;
-  animation:
-    celebrationJump 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.42s 1,
-    affectionateSwayLeft 2.1s ease-in-out 1.15s infinite;
-}
-
-.stage-meet .rig-groom {
-  transform-origin: bottom center;
-  animation:
-    celebrationJump 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.48s 1,
-    affectionateSwayRight 2.1s ease-in-out 1.2s infinite;
-}
-
-.stage-parting .actor-bride {
-  opacity: 0;
-  transform: translate3d(calc(var(--meet-x) - 18%), -10px, 0) scale(0.96);
-}
-
-.stage-parting .actor-groom {
-  opacity: 0;
-  transform: translate3d(calc(var(--meet-x) + 18%), -10px, 0) scale(0.96);
-}
-
-/* =========================================================
-   Reactive Ground Shadows Synced With Chibi Hops & Jumps
-   ========================================================= */
-@keyframes shadowHopPulse {
-  0% {
-    opacity: 0.3;
-    transform: scaleX(0.65);
-  }
-  18% {
-    opacity: 0.35;
-    transform: scaleX(0.7);
-  }
-  34% {
-    opacity: 0.85;
-    transform: scaleX(1.08);
-  }
-  54% {
-    opacity: 0.42;
-    transform: scaleX(0.76);
-  }
-  70% {
-    opacity: 0.85;
-    transform: scaleX(1.06);
-  }
-  85% {
-    opacity: 0.55;
-    transform: scaleX(0.86);
-  }
-  100% {
-    opacity: 0.8;
-    transform: scaleX(1);
-  }
-}
-
-@keyframes shadowMeetJump {
-  0%,
   100% {
     opacity: 0.82;
-    transform: scaleX(1);
-  }
-  38% {
-    opacity: 0.36;
-    transform: scaleX(0.68);
-  }
-  65% {
-    opacity: 0.88;
-    transform: scaleX(1.08);
-  }
-  84% {
-    opacity: 0.62;
-    transform: scaleX(0.86);
+    transform: scale3d(1, 1, 1);
   }
 }
 
-.stage-enter .actor-shadow {
-  animation: shadowHopPulse 1.12s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+@keyframes shadowJoyHop {
+  0% {
+    opacity: 0.84;
+    transform: scale3d(1, 1, 1);
+    animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  44% {
+    opacity: 0.34;
+    transform: scale3d(0.66, 0.66, 1);
+    animation-timing-function: cubic-bezier(0.55, 0.06, 0.68, 0.19);
+  }
+  100% {
+    opacity: 0.84;
+    transform: scale3d(1, 1, 1);
+  }
 }
 
-.stage-meet .actor-shadow {
-  animation: shadowMeetJump 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.42s 1;
+.stage-ready .actor-shadow {
+  opacity: 0;
+}
+
+.stage-enter .shadow-bride {
+  animation: shadowWalkHop 1.25s linear forwards;
+}
+
+.stage-enter .shadow-groom {
+  animation: shadowWalkHop 1.25s linear 75ms forwards;
+}
+
+.stage-meet .shadow-bride {
+  animation: shadowJoyHop 0.86s linear 0.62s 1;
+}
+
+.stage-meet .shadow-groom {
+  animation: shadowJoyHop 0.86s linear 0.68s 1;
 }
 
 .stage-parting .actor-shadow {
@@ -973,28 +969,29 @@ onBeforeUnmount(() => {
    ========================================================= */
 .speech-bubble {
   opacity: 0;
-  transform: translateY(10px) scale(0.82);
+  transform: translate3d(0, 10px, 0) scale3d(0.86, 0.86, 1);
   transition:
-    opacity 0.36s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+    opacity 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.48s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
 }
 
 .stage-wave .bubble-bride,
 .stage-meet .bubble-bride {
   opacity: 1;
-  transform: translateY(0) scale(1);
+  transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
 }
 
 .stage-wave .bubble-groom,
 .stage-meet .bubble-groom {
   opacity: 1;
-  transform: translateY(0) scale(1);
-  transition-delay: 140ms;
+  transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+  transition-delay: 180ms;
 }
 
 .stage-parting .speech-bubble {
   opacity: 0;
-  transform: translateY(-6px) scale(0.9);
+  transform: translate3d(0, -6px, 0) scale3d(0.92, 0.92, 1);
 }
 
 /* =========================================================
@@ -1003,46 +1000,42 @@ onBeforeUnmount(() => {
 @keyframes centerHeartPop {
   0% {
     opacity: 0;
-    transform: scale(0.3);
-  }
-  60% {
-    opacity: 1;
-    transform: scale(1.1);
+    transform: scale3d(0.3, 0.3, 1);
   }
   100% {
     opacity: 1;
-    transform: scale(1);
+    transform: scale3d(1, 1, 1);
   }
 }
 
 @keyframes heartBeat {
   0%,
   100% {
-    transform: scale(1);
+    transform: scale3d(1, 1, 1);
   }
-  45% {
-    transform: scale(1.14);
+  50% {
+    transform: scale3d(1.12, 1.12, 1);
   }
 }
 
 @keyframes floatMiniHeart {
   0% {
     opacity: 0;
-    transform: translate(-50%, -50%) translate3d(0, 12px, 0) scale(0.28);
+    transform: translate(-50%, -50%) translate3d(0, 12px, 0) scale3d(0.28, 0.28, 1);
   }
   25% {
     opacity: 1;
   }
   100% {
     opacity: 0;
-    transform: translate(-50%, -50%) translate3d(var(--tx), var(--ty), 0) scale(var(--sc));
+    transform: translate(-50%, -50%) translate3d(var(--tx), var(--ty), 0) scale3d(var(--sc), var(--sc), 1);
   }
 }
 
 @keyframes sparkleBurstFloat {
   0% {
     opacity: 0;
-    transform: translate(-50%, -50%) translate3d(0, 10px, 0) rotate(0deg) scale(0.2);
+    transform: translate(-50%, -50%) translate3d(0, 10px, 0) rotate(0deg) scale3d(0.2, 0.2, 1);
   }
   28% {
     opacity: 1;
@@ -1052,12 +1045,13 @@ onBeforeUnmount(() => {
   }
   100% {
     opacity: 0;
-    transform: translate(-50%, -50%) translate3d(var(--tx), var(--ty), 0) rotate(var(--rot)) scale(1.05);
+    transform: translate(-50%, -50%) translate3d(var(--tx), var(--ty), 0) rotate(var(--rot)) scale3d(1.05, 1.05, 1);
   }
 }
 
 .heart-burst-origin {
   opacity: 0;
+  transition: opacity 0.35s ease;
 }
 
 .stage-meet .heart-burst-origin {
@@ -1066,12 +1060,12 @@ onBeforeUnmount(() => {
 
 .stage-meet .center-heart-pop {
   animation:
-    centerHeartPop 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.45s both,
-    heartBeat 1.5s ease-in-out 1.05s infinite;
+    centerHeartPop 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.55s both,
+    heartBeat 1.8s ease-in-out 1.2s infinite;
 }
 
 .stage-meet .burst-heart-particle {
-  animation: floatMiniHeart 2.1s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--delay) + 0.45s) infinite;
+  animation: floatMiniHeart 2.4s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--delay) + 0.55s) infinite;
 }
 
 .celebration-sparkle {
@@ -1079,13 +1073,18 @@ onBeforeUnmount(() => {
 }
 
 .stage-meet .celebration-sparkle {
-  animation: sparkleBurstFloat 2.2s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--delay) + 0.45s) infinite;
+  animation: sparkleBurstFloat 2.4s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--delay) + 0.55s) infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .couple-intro * {
     animation: none !important;
     transition: none !important;
+  }
+
+  .couple-intro .burst-heart-particle,
+  .couple-intro .celebration-sparkle {
+    display: none;
   }
 }
 </style>

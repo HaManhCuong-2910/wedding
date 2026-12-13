@@ -48,7 +48,7 @@ onBeforeUnmount(() => {
     class="fixed inset-x-0 top-0 z-30 w-full max-w-full overflow-x-clip transition-all duration-500"
     :class="
       isScrolled
-        ? 'border-b border-[#1E1916]/10 bg-[#FBF8F3]/92 shadow-[0_8px_30px_-18px_rgba(30,25,22,0.2)] backdrop-blur-md'
+        ? 'border-b border-[#1E1916]/10 bg-[#FBF8F3]/96 shadow-[0_8px_30px_-18px_rgba(30,25,22,0.2)] lg:backdrop-blur-md'
         : 'bg-transparent'
     "
   >
@@ -165,7 +165,7 @@ onBeforeUnmount(() => {
     >
       <div
         v-if="mobileOpen"
-        class="border-b border-[#1E1916]/12 bg-[#FBF8F3]/98 px-5 pb-6 pt-3 shadow-lg backdrop-blur-md lg:hidden"
+        class="border-b border-[#1E1916]/12 bg-[#FBF8F3]/98 px-5 pb-6 pt-3 shadow-lg lg:hidden"
       >
         <nav aria-label="Điều hướng di động" class="flex flex-col gap-1">
           <a

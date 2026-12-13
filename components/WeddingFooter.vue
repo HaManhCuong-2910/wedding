@@ -18,11 +18,12 @@ const emit = defineEmits<{
       <div v-reveal="{ variant: 'scale' }" class="mx-auto w-32 sm:w-36">
         <div class="overflow-hidden rounded-t-full rounded-b-xl border border-[#DEC18A]/45 p-1.5">
           <img
-            :src="WEDDING_DATA.coupleAccentPhotos.footerVignette"
+            :src="WEDDING_DATA.coupleAccentThumbs.footerVignette"
             alt="Phùng Quang Công và Nguyễn Thị Huyền tựa vào nhau giữa khu rừng xanh"
-            width="1707"
-            height="2560"
+            width="680"
+            height="1020"
             loading="lazy"
+            decoding="async"
             class="aspect-[2/3] w-full rounded-t-full rounded-b-lg object-cover object-top"
           >
         </div>

@@ -142,12 +142,15 @@ section[id] {
 }
 
 .reveal-item {
-  will-change: transform, opacity, clip-path;
   transition:
     opacity 0.72s var(--ease-expo-out),
     transform 0.78s var(--ease-expo-out),
     clip-path 0.95s var(--ease-silk);
   transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal-pending {
+  will-change: transform, opacity;
 }
 
 .reveal-pending.reveal-up {
@@ -189,51 +192,19 @@ section[id] {
   clip-path: inset(0 0 0 0);
 }
 
-/* =========================================================
-   Mist Intro Cloud Layers
-   ========================================================= */
-@keyframes mistDriftSlow {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) scale(1.03);
+@media (max-width: 767px) {
+  .reveal-item {
+    transition:
+      opacity 0.65s var(--ease-expo-out),
+      transform 0.72s var(--ease-expo-out);
+    transition-delay: var(--reveal-delay, 0ms);
   }
-  50% {
-    transform: translate3d(2.5%, -1.5%, 0) scale(1.07);
-  }
-}
 
-@keyframes mistDriftReverse {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) scale(1.04);
+  .reveal-pending.reveal-curtain {
+    opacity: 0;
+    clip-path: none;
+    transform: translate3d(0, 18px, 0);
   }
-  50% {
-    transform: translate3d(-2.5%, 1.8%, 0) scale(1.08);
-  }
-}
-
-@keyframes sealHalo {
-  0%,
-  100% {
-    opacity: 0.45;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.85;
-    transform: scale(1.06);
-  }
-}
-
-.mist-drift-slow {
-  animation: mistDriftSlow 11s ease-in-out infinite;
-}
-
-.mist-drift-reverse {
-  animation: mistDriftReverse 13s ease-in-out infinite;
-}
-
-.seal-halo {
-  animation: sealHalo 3.2s ease-in-out infinite;
 }
 
 /* =========================================================
@@ -245,6 +216,7 @@ section[id] {
   }
 
   .reveal-item,
+  .reveal-pending,
   .reveal-up,
   .reveal-left,
   .reveal-right,
@@ -255,11 +227,6 @@ section[id] {
     filter: none !important;
     clip-path: none !important;
     transition: none !important;
-  }
-
-  .mist-drift-slow,
-  .mist-drift-reverse,
-  .seal-halo {
-    animation: none !important;
+    will-change: auto !important;
   }
 }

@@ -56,11 +56,14 @@ import { WEDDING_DATA } from '~/data/wedding'
         <div v-reveal="{ variant: 'curtain' }" class="min-w-0 lg:col-span-5">
           <figure class="overflow-hidden rounded-2xl bg-[#6E111E] shadow-[var(--shadow-editorial)]">
             <img
-              :src="WEDDING_DATA.coupleAccentPhotos.aodaiLantern"
+              :src="WEDDING_DATA.coupleAccentThumbs.aodaiLantern"
+              :srcset="`${WEDDING_DATA.coupleAccentThumbs.aodaiLantern} 680w, ${WEDDING_DATA.coupleAccentPhotos.aodaiLantern} 1280w`"
+              sizes="(max-width: 1024px) 92vw, 460px"
               alt="Chú rể Phùng Quang Công và cô dâu Nguyễn Thị Huyền diện áo dài đỏ truyền thống cầm đèn Song Hỷ"
-              width="1706"
-              height="2560"
+              width="680"
+              height="1020"
               loading="lazy"
+              decoding="async"
               class="aspect-[2/3] w-full object-cover object-top"
             >
           </figure>
@@ -102,11 +105,14 @@ import { WEDDING_DATA } from '~/data/wedding'
               class="overflow-hidden rounded-xl border border-[#1E1916]/10 bg-[#FBF8F3] p-2 shadow-[var(--shadow-card)]"
             >
               <img
-                :src="WEDDING_DATA.coupleAccentPhotos.aodaiFormal"
+                :src="WEDDING_DATA.coupleAccentThumbs.aodaiFormal"
+                :srcset="`${WEDDING_DATA.coupleAccentThumbs.aodaiFormal} 680w, ${WEDDING_DATA.coupleAccentPhotos.aodaiFormal} 1280w`"
+                sizes="(max-width: 640px) 45vw, 290px"
                 alt="Phùng Quang Công và Nguyễn Thị Huyền rạng rỡ trong tà áo dài đỏ"
-                width="1706"
-                height="2560"
+                width="680"
+                height="1020"
                 loading="lazy"
+                decoding="async"
                 class="aspect-[3/4] w-full rounded-lg object-cover object-top"
               >
             </figure>
@@ -116,11 +122,14 @@ import { WEDDING_DATA } from '~/data/wedding'
               class="overflow-hidden rounded-xl border border-[#1E1916]/10 bg-[#FBF8F3] p-2 shadow-[var(--shadow-card)]"
             >
               <img
-                :src="WEDDING_DATA.coupleAccentPhotos.studioWave"
+                :src="WEDDING_DATA.coupleAccentThumbs.studioWave"
+                :srcset="`${WEDDING_DATA.coupleAccentThumbs.studioWave} 680w, ${WEDDING_DATA.coupleAccentPhotos.studioWave} 1280w`"
+                sizes="(max-width: 640px) 45vw, 290px"
                 alt="Cô dâu chú rể tươi cười vẫy chào khách mời trong studio hoa trắng"
-                width="1706"
-                height="2560"
+                width="680"
+                height="1020"
                 loading="lazy"
+                decoding="async"
                 class="aspect-[3/4] w-full rounded-lg object-cover object-top"
               >
             </figure>

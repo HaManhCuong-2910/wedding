@@ -103,7 +103,7 @@ onBeforeUnmount(() => {
         class="mx-auto mt-10 grid max-w-3xl grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-6"
       >
         <div
-          class="rounded-2xl border border-[#FAF5ED]/18 bg-[#4A0912]/55 px-4 py-6 backdrop-blur-xs"
+          class="rounded-2xl border border-[#FAF5ED]/18 bg-[#4A0912]/72 px-4 py-6"
         >
           <p
             class="font-display text-4xl font-semibold text-[#FAF5ED] tabular-nums sm:text-5xl"
@@ -116,7 +116,7 @@ onBeforeUnmount(() => {
         </div>
 
         <div
-          class="rounded-2xl border border-[#FAF5ED]/18 bg-[#4A0912]/55 px-4 py-6 backdrop-blur-xs"
+          class="rounded-2xl border border-[#FAF5ED]/18 bg-[#4A0912]/72 px-4 py-6"
         >
           <p
             class="font-display text-4xl font-semibold text-[#FAF5ED] tabular-nums sm:text-5xl"
@@ -129,7 +129,7 @@ onBeforeUnmount(() => {
         </div>
 
         <div
-          class="rounded-2xl border border-[#FAF5ED]/18 bg-[#4A0912]/55 px-4 py-6 backdrop-blur-xs"
+          class="rounded-2xl border border-[#FAF5ED]/18 bg-[#4A0912]/72 px-4 py-6"
         >
           <p
             class="font-display text-4xl font-semibold text-[#FAF5ED] tabular-nums sm:text-5xl"
@@ -142,7 +142,7 @@ onBeforeUnmount(() => {
         </div>
 
         <div
-          class="rounded-2xl border border-[#FAF5ED]/18 bg-[#4A0912]/55 px-4 py-6 backdrop-blur-xs"
+          class="rounded-2xl border border-[#FAF5ED]/18 bg-[#4A0912]/72 px-4 py-6"
         >
           <p
             class="font-display text-4xl font-semibold text-[#FAF5ED] tabular-nums sm:text-5xl"

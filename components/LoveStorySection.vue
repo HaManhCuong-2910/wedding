@@ -38,11 +38,14 @@ import { WEDDING_DATA } from '~/data/wedding'
               class="overflow-hidden rounded-2xl border border-[#1E1916]/10 bg-[#F2EBE0] p-2.5 shadow-[var(--shadow-editorial)]"
             >
               <img
-                :src="chapter.photoSrc"
+                :src="chapter.photoThumbSrc"
+                :srcset="`${chapter.photoThumbSrc} 680w, ${chapter.photoSrc} 1280w`"
+                sizes="(max-width: 1024px) 92vw, 460px"
                 :alt="chapter.photoAlt"
-                width="1706"
-                height="2560"
+                width="680"
+                height="1020"
                 loading="lazy"
+                decoding="async"
                 class="aspect-[3/4] w-full rounded-xl object-cover object-top"
               >
             </figure>
