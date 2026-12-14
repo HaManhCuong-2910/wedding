@@ -81,7 +81,7 @@ const emit = defineEmits<{
             />
             by
             <a
-              href="https://chcode.store"
+              href="https://www.facebook.com/share/1CekggYSJE/?mibextid=wwXIfr"
               target="_blank"
               rel="noopener noreferrer"
               class="font-medium text-[#DEC18A]/90 transition hover:text-[#FAF5ED]"
