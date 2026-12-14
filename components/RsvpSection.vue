@@ -186,7 +186,7 @@ function resetForm() {
                   required
                   autocomplete="name"
                   placeholder="Ví dụ: Nguyễn Minh Anh"
-                  class="mt-2 block w-full rounded-xl border bg-[#FBF8F3] px-4 py-3 text-sm text-[#1E1916] placeholder:text-[#6F635B]/80 transition focus:border-[#8A1525] focus:outline-none"
+                  class="mt-2 block w-full rounded-xl border bg-[#FBF8F3] px-4 py-3 text-base text-[#1E1916] placeholder:text-[#6F635B]/80 transition focus:border-[#8A1525] focus:outline-none sm:text-sm"
                   :class="fieldErrors.name ? 'border-[#8A1525]' : 'border-[#1E1916]/18'"
                   :aria-invalid="Boolean(fieldErrors.name)"
                   :aria-describedby="fieldErrors.name ? 'rsvp-name-error' : undefined"
@@ -210,7 +210,7 @@ function resetForm() {
                   type="tel"
                   autocomplete="tel"
                   placeholder="Không bắt buộc (để tiện đón tiếp)"
-                  class="mt-2 block w-full rounded-xl border border-[#1E1916]/18 bg-[#FBF8F3] px-4 py-3 text-sm text-[#1E1916] placeholder:text-[#6F635B]/80 transition focus:border-[#8A1525] focus:outline-none"
+                  class="mt-2 block w-full rounded-xl border border-[#1E1916]/18 bg-[#FBF8F3] px-4 py-3 text-base text-[#1E1916] placeholder:text-[#6F635B]/80 transition focus:border-[#8A1525] focus:outline-none sm:text-sm"
                 >
               </div>
             </div>
@@ -298,7 +298,7 @@ function resetForm() {
                 rows="3"
                 maxlength="500"
                 placeholder="Gửi vài dòng chúc phúc tới cô dâu chú rể..."
-                class="mt-2 block w-full resize-y rounded-xl border border-[#1E1916]/18 bg-[#FBF8F3] px-4 py-3 text-sm text-[#1E1916] placeholder:text-[#6F635B]/80 transition focus:border-[#8A1525] focus:outline-none"
+                class="mt-2 block w-full resize-y rounded-xl border border-[#1E1916]/18 bg-[#FBF8F3] px-4 py-3 text-base text-[#1E1916] placeholder:text-[#6F635B]/80 transition focus:border-[#8A1525] focus:outline-none sm:text-sm"
               />
             </div>
 

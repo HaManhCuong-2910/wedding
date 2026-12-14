@@ -81,6 +81,20 @@ function replayMist() {
   introRevealing.value = false
   mistReplayKey.value += 1
 }
+
+function preventGestureZoom(event: Event) {
+  event.preventDefault()
+}
+
+onMounted(() => {
+  document.addEventListener('gesturestart', preventGestureZoom, { passive: false })
+  document.addEventListener('gesturechange', preventGestureZoom, { passive: false })
+})
+
+onBeforeUnmount(() => {
+  document.removeEventListener('gesturestart', preventGestureZoom)
+  document.removeEventListener('gesturechange', preventGestureZoom)
+})
 </script>
 
 <template>

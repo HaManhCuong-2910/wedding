@@ -71,6 +71,25 @@ const emit = defineEmits<{
           <span>Trân trọng gửi tặng cùng yêu thương</span>
           <Heart class="h-3 w-3 fill-[#DEC18A] text-[#DEC18A]" aria-hidden="true" />
         </p>
+
+        <div class="mx-auto mt-8 max-w-xs border-t border-[#FAF5ED]/10 pt-5">
+          <p class="text-[11px] tracking-[0.14em] text-[#E2D5C5]/60">
+            Made with
+            <Heart
+              class="mx-0.5 inline-block h-3 w-3 -translate-y-px fill-[#DEC18A] text-[#DEC18A]"
+              aria-hidden="true"
+            />
+            by
+            <a
+              href="https://chcode.store"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-medium text-[#DEC18A]/90 transition hover:text-[#FAF5ED]"
+            >
+              chcode
+            </a>
+          </p>
+        </div>
       </div>
     </div>
   </footer>
