@@ -86,7 +86,7 @@ const emit = defineEmits<{
               rel="noopener noreferrer"
               class="font-medium text-[#DEC18A]/90 transition hover:text-[#FAF5ED]"
             >
-              chcode
+              CHCODE
             </a>
           </p>
         </div>
