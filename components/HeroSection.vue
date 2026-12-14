@@ -94,23 +94,6 @@ const guestName = computed(() => {
               </p>
             </div>
           </div>
-
-          <!-- Primary actions -->
-          <div class="mt-5 flex w-full max-w-lg flex-col gap-2.5 sm:flex-row sm:gap-3 lg:mt-8">
-            <a
-              href="#xac-nhan"
-              class="inline-flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-full bg-[#8A1525] px-6 py-3 text-sm font-medium text-[#FAF5ED] shadow-[0_14px_28px_-14px_rgba(110,17,30,0.65)] transition duration-200 hover:bg-[#6E111E] lg:py-3.5"
-            >
-              <CalendarHeart class="h-4 w-4" aria-hidden="true" />
-              <span>Xác nhận tham dự</span>
-            </a>
-            <a
-              href="#hon-le"
-              class="inline-flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-full border border-[#1E1916]/22 bg-[#FBF8F3] px-6 py-3 text-sm font-medium text-[#1E1916] transition duration-200 hover:border-[#8A1525] hover:text-[#8A1525] lg:py-3.5"
-            >
-              <span>Xem thông tin hôn lễ</span>
-            </a>
-          </div>
         </div>
 
         <!-- Arch-framed golden backlit portrait -->

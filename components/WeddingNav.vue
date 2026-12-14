@@ -22,7 +22,6 @@ const navLinks = [
   { href: '#hon-le', label: 'Hôn lễ' },
   { href: '#album', label: 'Album' },
   { href: '#xac-nhan', label: 'Xác nhận' },
-  { href: '#mung-cuoi', label: 'Mừng cưới' },
 ]
 
 function onScroll() {

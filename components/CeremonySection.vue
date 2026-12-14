@@ -5,7 +5,6 @@ import {
   Clock,
   ExternalLink,
   MapPin,
-  Shirt,
 } from "lucide-vue-next";
 import { WEDDING_DATA, type CeremonyEvent } from "~/data/wedding";
 
@@ -207,47 +206,6 @@ function handleSaveCeremony(ceremony: CeremonyEvent) {
             </button>
           </div>
         </article>
-      </div>
-
-      <!-- Dress code strip -->
-      <div
-        v-reveal="{ variant: 'up', delay: 160 }"
-        class="mt-12 rounded-2xl border border-[#1E1916]/12 bg-[#FBF8F3] px-5 py-6 sm:px-9 sm:py-7"
-      >
-        <div
-          class="flex flex-col items-center justify-between gap-6 md:flex-row"
-        >
-          <div class="text-center md:text-left">
-            <h3
-              class="flex items-center justify-center gap-2 font-display text-xl font-medium text-[#1E1916] md:justify-start"
-            >
-              <Shirt class="h-5 w-5 text-[#8A1525]" aria-hidden="true" />
-              <span>Gợi ý trang phục dự tiệc (Dress Code)</span>
-            </h3>
-            <p class="mt-1.5 text-sm text-[#554A44]">
-              Tiết trời đầu năm se lạnh — Quý khách có thể chọn trang phục ấm
-              áp, thanh lịch theo bảng màu hài hòa cùng không gian tiệc cưới.
-            </p>
-          </div>
-
-          <div class="flex flex-wrap items-center justify-center gap-4">
-            <div
-              v-for="swatch in WEDDING_DATA.dressCode"
-              :key="swatch.name"
-              class="flex flex-col items-center gap-1.5"
-            >
-              <span
-                class="h-10 w-10 rounded-full shadow-xs"
-                :class="swatch.border ? 'border border-[#1E1916]/20' : ''"
-                :style="{ backgroundColor: swatch.hex }"
-                aria-hidden="true"
-              />
-              <span class="text-xs font-medium text-[#554A44]">{{
-                swatch.name
-              }}</span>
-            </div>
-          </div>
-        </div>
       </div>
     </div>
   </section>

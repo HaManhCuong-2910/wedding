@@ -40,25 +40,6 @@ export interface CeremonyEvent {
   calendarEndIso: string;
 }
 
-export interface BankGiftAccount {
-  id: "groom" | "bride";
-  sideLabel: string;
-  roleLabel: string;
-  recipientName: string;
-  bankName: string;
-  bankShortCode: string;
-  accountNumber: string;
-  accountHolder: string;
-  transferNote: string;
-  /**
-   * Tuỳ chọn: điền đường dẫn ảnh QR thật (vd: '/qr-nha-trai.png')
-   * hoặc link VietQR (vd: 'https://img.vietqr.io/image/VCB-0123456789-compact2.png?accountName=PHUNG%20QUANG%20CONG')
-   * Nếu để trống, web sẽ tự sinh mã QR dạng SVG chuẩn từ thông tin tài khoản.
-   */
-  qrImageUrl?: string;
-  isPlaceholder: boolean;
-}
-
 export interface LoveStoryChapter {
   id: string;
   period: string;
@@ -202,14 +183,6 @@ export const WEDDING_DATA = {
       calendarEndIso: "2027-01-01T19:30:00+07:00",
     },
   ] satisfies CeremonyEvent[],
-
-  dressCode: [
-    { name: "Trắng Kem", hex: "#F4EDE1", border: true },
-    { name: "Đỏ Son", hex: "#7E1422", border: false },
-    { name: "Xanh Rừng", hex: "#1E3328", border: false },
-    { name: "Vàng Champagne", hex: "#C6A05B", border: false },
-    { name: "Đen Thanh Lịch", hex: "#1E1A18", border: false },
-  ],
 
   stories: [
     {
@@ -451,35 +424,6 @@ export const WEDDING_DATA = {
       },
     },
   ] satisfies WeddingPhoto[],
-
-  giftAccounts: [
-    {
-      id: "groom",
-      sideLabel: "Mừng cưới Nhà Trai",
-      roleLabel: "Chú rể",
-      recipientName: "Phùng Quang Công",
-      bankName: "Ngân hàng Vietcombank",
-      bankShortCode: "VCB",
-      accountNumber: "0123 4567 8901",
-      accountHolder: "PHUNG QUANG CONG",
-      transferNote: "Mung cuoi Quang Cong & Nguyen Thi Huyen",
-      qrImageUrl: "",
-      isPlaceholder: true,
-    },
-    {
-      id: "bride",
-      sideLabel: "Mừng cưới Nhà Gái",
-      roleLabel: "Cô dâu",
-      recipientName: "Nguyễn Thị Huyền",
-      bankName: "Ngân hàng Techcombank",
-      bankShortCode: "TCB",
-      accountNumber: "1903 8888 2027",
-      accountHolder: "NGUYEN THI HUYEN",
-      transferNote: "Mung cuoi Nguyen Thi Huyen & Quang Cong",
-      qrImageUrl: "",
-      isPlaceholder: true,
-    },
-  ] satisfies BankGiftAccount[],
 
   initialWishes: [
     {

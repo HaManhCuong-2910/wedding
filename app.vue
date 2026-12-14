@@ -113,7 +113,6 @@ function replayMist() {
       <CeremonySection />
       <GallerySection />
       <RsvpSection />
-      <GiftSection />
     </main>
 
     <!-- Closing gratitude footer -->
