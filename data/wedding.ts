@@ -68,7 +68,7 @@ export const WEDDING_DATA = {
     groomBio:
       "Người luôn lặng lẽ ở phía sau che chở, mang theo sự dịu dàng, vững chãi và nụ cười ấm áp — là chốn bình yên nhất để em tựa vào qua mọi năm tháng.",
     brideBio:
-      "Ánh nắng nhỏ rạng rỡ và tinh khôi — người khiến mọi khoảnh khắc bình dị thường ngày bỗng hóa thành điều ngọt ngào đáng nhớ nhất của cuộc đời anh.",
+      "Không chỉ là người yêu thương và chăm sóc anh từng chút mỗi ngày, em còn là hậu phương vững chắc, là nguồn động lực để anh cố gắng trở thành phiên bản tốt hơn của chính mình",
     groomParents: {
       title: "Nhà Trai",
       father: "Ông Phùng Quang Chiến",
