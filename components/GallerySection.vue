@@ -197,7 +197,7 @@ onBeforeUnmount(() => {
         <h2 class="font-display text-3xl font-medium tracking-tight text-[#1E1916] sm:text-4xl lg:text-5xl">
           Album Ảnh Cưới
         </h2>
-        <p class="mt-4 text-base leading-relaxed text-[#554A44]">
+        <p class="mt-4 text-justify text-base leading-relaxed text-[#554A44]">
           Mỗi khung hình là một mảnh ký ức ngọt ngào — nơi ánh nắng chiều, sắc đỏ truyền thống và nụ
           cười rạng rỡ cùng lưu giữ trọn vẹn thanh xuân của hai đứa.
         </p>

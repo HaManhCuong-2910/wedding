@@ -38,7 +38,7 @@ const emit = defineEmits<{
           {{ WEDDING_DATA.couple.groomFullName }} &amp; {{ WEDDING_DATA.couple.brideFullName }}
         </h2>
 
-        <p class="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-[#E2D5C5]">
+        <p class="mx-auto mt-4 max-w-xl text-justify text-sm leading-relaxed text-[#E2D5C5]">
           Cảm ơn Quý gia đình, người thân và bạn bè đã luôn yêu thương, đồng hành và gửi trao những
           lời chúc ấm áp nhất trong khoảnh khắc thiêng liêng mở đầu chặng đường trăm năm của Công
           &amp; Huyền.

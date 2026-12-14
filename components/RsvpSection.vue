@@ -136,7 +136,7 @@ function resetForm() {
         <h2 class="font-display text-3xl font-medium tracking-tight text-[#1E1916] sm:text-4xl lg:text-5xl">
           Xác nhận tham dự &amp; Gửi lời chúc
         </h2>
-        <p class="mt-4 text-base leading-relaxed text-[#554A44]">
+        <p class="mt-4 text-justify text-base leading-relaxed text-[#554A44]">
           Niềm vui ngày chung đôi sẽ càng thêm trọn vẹn khi có sự hiện diện và lời chúc phúc từ bạn.
           Hãy dành ít phút xác nhận tham dự để chúng mình đón tiếp thật chu đáo nhé.
         </p>
@@ -158,7 +158,7 @@ function resetForm() {
             <h3 class="mt-5 font-display text-2xl font-medium text-[#1E1916]">
               Cảm ơn {{ form.name || 'Quý khách' }} đã gửi xác nhận!
             </h3>
-            <p class="mx-auto mt-3 max-w-md text-sm leading-relaxed text-[#554A44]">
+            <p class="mx-auto mt-3 max-w-md text-justify text-sm leading-relaxed text-[#554A44]">
               Thông tin tham dự và lời chúc của bạn đã được ghi nhận
               <span v-if="syncedToSheet">và đồng bộ trực tiếp vào Google Sheet của gia đình</span>.
               Hẹn gặp bạn trong ngày vui 31/12/2026 – 01/01/2027!
@@ -362,7 +362,7 @@ function resetForm() {
                 </span>
               </div>
 
-              <p v-if="wish.message" class="mt-2.5 break-words text-sm leading-relaxed text-[#554A44]">
+              <p v-if="wish.message" class="mt-2.5 break-words text-justify text-sm leading-relaxed text-[#554A44]">
                 “{{ wish.message }}”
               </p>
               <p v-else class="mt-2 text-sm italic text-[#6F635B]">

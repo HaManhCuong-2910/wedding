@@ -77,7 +77,7 @@ const guestName = computed(() => {
             <span class="block">{{ WEDDING_DATA.couple.brideFullName }}</span>
           </h1>
 
-          <p class="mt-3.5 max-w-lg text-sm leading-relaxed text-[#554A44] sm:text-base lg:mt-6">
+          <p class="mt-3.5 max-w-lg text-justify text-sm leading-relaxed text-[#554A44] sm:text-base lg:mt-6">
             Giữa khoảnh khắc dịu dàng của ngày đầu năm mới, chúng tôi cùng hai bên gia đình trân
             trọng kính mời Quý khách tới chung vui và chứng giám cho lời hẹn ước trăm năm của hai
             đứa.

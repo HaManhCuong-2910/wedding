@@ -14,7 +14,7 @@ import { WEDDING_DATA } from '~/data/wedding'
         <h2 class="font-display text-3xl font-medium tracking-tight text-[#1E1916] sm:text-4xl lg:text-5xl">
           Trân trọng báo tin Lễ Vu Quy &amp; Lễ Thành Hôn
         </h2>
-        <p class="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[#554A44]">
+        <p class="mx-auto mt-5 max-w-2xl text-justify text-base leading-relaxed text-[#554A44]">
           Giữa muôn vàn ngã rẽ của cuộc đời, điều kỳ diệu nhất là gặp đúng người để nắm tay đi qua
           mọi nắng mưa — và hôm nay, hai trái tim cùng chung một nhịp đập dưới mái nhà mang tên
           hạnh phúc.
@@ -32,7 +32,7 @@ import { WEDDING_DATA } from '~/data/wedding'
             <p class="text-sm font-medium text-[#8A1525]">
               Chú rể
             </p>
-            <p class="pt-1 text-base leading-relaxed text-[#554A44]">
+            <p class="pt-1 text-justify text-base leading-relaxed text-[#554A44]">
               {{ WEDDING_DATA.couple.groomBio }}
             </p>
           </article>
@@ -45,7 +45,7 @@ import { WEDDING_DATA } from '~/data/wedding'
             <p class="text-sm font-medium text-[#8A1525]">
               Cô dâu
             </p>
-            <p class="pt-1 text-base leading-relaxed text-[#554A44]">
+            <p class="pt-1 text-justify text-base leading-relaxed text-[#554A44]">
               {{ WEDDING_DATA.couple.brideBio }}
             </p>
           </article>

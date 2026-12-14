@@ -58,7 +58,7 @@ function handleSaveCeremony(ceremony: CeremonyEvent) {
         >
           Thời gian &amp; Địa điểm Hôn lễ
         </h2>
-        <p class="mt-4 text-base leading-relaxed text-[#554A44]">
+        <p class="mt-4 text-justify text-base leading-relaxed text-[#554A44]">
           Tiệc mừng và hôn lễ được tổ chức vào ngày
           <strong class="font-semibold text-[#6E111E]"
             >31/12/2026 – 01/01/2027</strong

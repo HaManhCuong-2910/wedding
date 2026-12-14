@@ -61,7 +61,7 @@ import { WEDDING_DATA } from '~/data/wedding'
               {{ chapter.period }}
             </p>
 
-            <p class="mt-4 text-base leading-relaxed text-[#554A44]">
+            <p class="mt-4 text-justify text-base leading-relaxed text-[#554A44]">
               {{ chapter.excerpt }}
             </p>
           </div>
