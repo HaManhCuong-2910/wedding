@@ -47,10 +47,10 @@ function saveMainWeddingDate() {
   downloadCalendarEvent({
     title: "Đám cưới Phùng Quang Công & Nguyễn Thị Huyền",
     description:
-      "Lễ Thành Hôn Nhà Gái lúc 11:30 tại Nhân Hữu, Nhân Thắng, Bắc Ninh và Nhà Trai lúc 15:30 tại Số 10 Phai Luông 8, Lương Văn Tri, TP. Lạng Sơn — Ngày 01/01/2027 (24/11 năm Bính Ngọ).",
+      "Nhà Gái (Nhân Hữu, Nhân Thắng, Bắc Ninh): Tiệc Nhà Gái lúc 16:00 ngày 31/12/2026 DL (23/11 ÂL) & Lễ Vu Quy lúc 11:30 ngày 01/01/2027 DL (24/11 ÂL). Nhà Trai (Số 10 Phai Luông 8, Lương Văn Tri, TP. Lạng Sơn): Lễ Thành Hôn lúc 15:30 & Tiệc Nhà Trai lúc 16:30 ngày 01/01/2027 DL (24/11 ÂL).",
     location: "Bắc Ninh & Lạng Sơn",
     startIso: "2027-01-01T11:30:00+07:00",
-    endIso: "2027-01-01T18:30:00+07:00",
+    endIso: "2027-01-01T19:30:00+07:00",
     filename: "dam-cuoi-quang-cong-nguyen-thi-huyen-01-01-2027",
   });
 }

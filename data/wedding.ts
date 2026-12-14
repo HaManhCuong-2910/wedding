@@ -1,3 +1,9 @@
+export interface PhotoFrameStyle {
+  objectPosition: string;
+  transform?: string;
+  transformOrigin?: string;
+}
+
 export interface WeddingPhoto {
   id: string;
   src: string;
@@ -7,6 +13,7 @@ export interface WeddingPhoto {
   chapter: "woodland" | "aodai" | "studio";
   chapterLabel: string;
   featured?: boolean;
+  frameStyle?: PhotoFrameStyle;
 }
 
 export interface CeremonyEvent {
@@ -22,10 +29,12 @@ export interface CeremonyEvent {
   address: string;
   mapUrl: string;
   isTemporaryTime: boolean;
-  schedule: {
+  schedule: readonly {
     time: string;
     label: string;
     note?: string;
+    calendarStartIso?: string;
+    calendarEndIso?: string;
   }[];
   calendarStartIso: string;
   calendarEndIso: string;
@@ -58,6 +67,7 @@ export interface LoveStoryChapter {
   photoSrc: string;
   photoThumbSrc: string;
   photoAlt: string;
+  frameStyle?: PhotoFrameStyle;
 }
 
 function photoPair(slug: string) {
@@ -105,7 +115,7 @@ export const WEDDING_DATA = {
   googleSheetUrl:
     "https://docs.google.com/spreadsheets/d/1NL-f8QylIWcGL1gh0hL1LtO-6AiTZUZDyRs4nBsO0a0/edit?gid=0#gid=0",
 
-  ogImage: "/2aoboripotxdhwrhxtoefbwt2hbdp0bj7gtjdcmg5.jpg",
+  ogImage: "/og-image.jpg",
   heroPhoto: photoPair("2aoboripotxdhwrhxtoefbwt2hbdp0bj7gtjdcmg5").full,
   heroPhotoThumb: photoPair("2aoboripotxdhwrhxtoefbwt2hbdp0bj7gtjdcmg5").thumb,
   heroPhotoAlt:
@@ -128,18 +138,33 @@ export const WEDDING_DATA = {
     {
       id: "bride",
       sideLabel: "Nhà Gái",
-      title: "Lễ Thành Hôn",
+      title: "Lễ Vu Quy",
       familyTitle: "Tư gia Nhà Gái",
-      dateDisplay: "01 / 01 / 2027",
-      weekday: "Thứ Sáu",
-      lunarDate: "24/11 năm Bính Ngọ",
+      dateDisplay: "31/12/2026 – 01/01/2027",
+      weekday: "",
+      lunarDate: "23 – 24/11 ÂL (năm Bính Ngọ)",
       province: "Bắc Ninh",
       locationName: "Tư gia Nhà Gái",
       address: "Nhân Hữu, Nhân Thắng, Bắc Ninh",
       mapUrl:
         "https://www.google.com/maps/search/?api=1&query=Nhan+Huu+Nhan+Thang+Bac+Ninh",
       isTemporaryTime: false,
-      schedule: [{ time: "11:30", label: "Cử hành Lễ Thành Hôn" }],
+      schedule: [
+        {
+          time: "16:00",
+          label: "Tiệc Nhà Gái",
+          note: "Thứ Năm, 31/12/2026 DL (23/11 ÂL)",
+          calendarStartIso: "2026-12-31T16:00:00+07:00",
+          calendarEndIso: "2026-12-31T19:00:00+07:00",
+        },
+        {
+          time: "11:30",
+          label: "Lễ Vu Quy",
+          note: "Thứ Sáu, 01/01/2027 DL (24/11 ÂL)",
+          calendarStartIso: "2027-01-01T11:30:00+07:00",
+          calendarEndIso: "2027-01-01T14:00:00+07:00",
+        },
+      ],
       calendarStartIso: "2027-01-01T11:30:00+07:00",
       calendarEndIso: "2027-01-01T14:00:00+07:00",
     },
@@ -148,18 +173,33 @@ export const WEDDING_DATA = {
       sideLabel: "Nhà Trai",
       title: "Lễ Thành Hôn",
       familyTitle: "Tư gia Nhà Trai",
-      dateDisplay: "01 / 01 / 2027",
+      dateDisplay: "01/01/2027",
       weekday: "Thứ Sáu",
-      lunarDate: "24/11 năm Bính Ngọ",
+      lunarDate: "24/11 ÂL (năm Bính Ngọ)",
       province: "Lạng Sơn",
       locationName: "Tư gia Nhà Trai",
       address: "Số 10 Phai Luông 8, Lương Văn Tri, TP. Lạng Sơn",
       mapUrl:
         "https://www.google.com/maps/search/?api=1&query=So+10+Phai+Luong+8+Luong+Van+Tri+TP+Lang+Son",
       isTemporaryTime: false,
-      schedule: [{ time: "15:30", label: "Cử hành Lễ Thành Hôn" }],
+      schedule: [
+        {
+          time: "15:30",
+          label: "Lễ Thành Hôn",
+          note: "Thứ Sáu, 01/01/2027 DL (24/11 ÂL)",
+          calendarStartIso: "2027-01-01T15:30:00+07:00",
+          calendarEndIso: "2027-01-01T16:30:00+07:00",
+        },
+        {
+          time: "16:30",
+          label: "Tiệc Nhà Trai",
+          note: "Thứ Sáu, 01/01/2027 DL (24/11 ÂL)",
+          calendarStartIso: "2027-01-01T16:30:00+07:00",
+          calendarEndIso: "2027-01-01T19:30:00+07:00",
+        },
+      ],
       calendarStartIso: "2027-01-01T15:30:00+07:00",
-      calendarEndIso: "2027-01-01T18:30:00+07:00",
+      calendarEndIso: "2027-01-01T19:30:00+07:00",
     },
   ] satisfies CeremonyEvent[],
 
@@ -183,6 +223,11 @@ export const WEDDING_DATA = {
         .thumb,
       photoAlt:
         "Quang Công và Nguyễn Thị Huyền mỉm cười nhìn nhau dưới tán cây ngập nắng",
+      frameStyle: {
+        objectPosition: "50% 65%",
+        transform: "scale(1.08)",
+        transformOrigin: "0% 55%",
+      },
     },
     {
       id: "falling-in-love",
@@ -194,6 +239,11 @@ export const WEDDING_DATA = {
       photoThumbSrc: photoPair("2aoboriporucsaz10wdimluff1rlbikuyblvfjem3")
         .thumb,
       photoAlt: "Chú rể nắm tay cô dâu xoay vòng giữa khu rừng nắng chiều",
+      frameStyle: {
+        objectPosition: "50% 100%",
+        transform: "scale(1.38)",
+        transformOrigin: "0% 100%",
+      },
     },
     {
       id: "proposal",
@@ -205,6 +255,9 @@ export const WEDDING_DATA = {
       photoThumbSrc: photoPair("2aoboripos4njiix6ovqfxkt5o0rp2fsqbyzvsak4")
         .thumb,
       photoAlt: "Quang Công và Nguyễn Thị Huyền rạng rỡ khoe nhẫn cưới",
+      frameStyle: {
+        objectPosition: "50% 45%",
+      },
     },
     {
       id: "wedding-day",
@@ -216,6 +269,9 @@ export const WEDDING_DATA = {
       photoThumbSrc: photoPair("2aoboripoxdrhhngkygvgx7etwsicrabwuvxwozo8")
         .thumb,
       photoAlt: "Chú rể ôm cô dâu đầy dịu dàng giữa vườn xanh",
+      frameStyle: {
+        objectPosition: "50% 35%",
+      },
     },
   ] satisfies LoveStoryChapter[],
 
@@ -228,6 +284,11 @@ export const WEDDING_DATA = {
       caption: "Dáng vẻ rạng ngời bên nhau",
       chapter: "woodland",
       chapterLabel: "Rừng Hoàng Hôn",
+      frameStyle: {
+        objectPosition: "50% 100%",
+        transform: "scale(1.12)",
+        transformOrigin: "0% 85%",
+      },
     },
     {
       id: "photo-02",
@@ -237,6 +298,11 @@ export const WEDDING_DATA = {
       caption: "Nụ cười trong nắng sớm",
       chapter: "woodland",
       chapterLabel: "Rừng Hoàng Hôn",
+      frameStyle: {
+        objectPosition: "50% 75%",
+        transform: "scale(1.06)",
+        transformOrigin: "0% 60%",
+      },
     },
     {
       id: "photo-03",
@@ -246,6 +312,11 @@ export const WEDDING_DATA = {
       caption: "Điệu khiêu vũ giữa chiều vàng",
       chapter: "woodland",
       chapterLabel: "Rừng Hoàng Hôn",
+      frameStyle: {
+        objectPosition: "50% 100%",
+        transform: "scale(1.38)",
+        transformOrigin: "0% 100%",
+      },
     },
     {
       id: "photo-04",
@@ -255,6 +326,9 @@ export const WEDDING_DATA = {
       caption: "Kỷ vật ước hẹn trăm năm",
       chapter: "woodland",
       chapterLabel: "Rừng Hoàng Hôn",
+      frameStyle: {
+        objectPosition: "50% 45%",
+      },
     },
     {
       id: "photo-05",
@@ -265,6 +339,11 @@ export const WEDDING_DATA = {
       chapter: "woodland",
       chapterLabel: "Rừng Hoàng Hôn",
       featured: true,
+      frameStyle: {
+        objectPosition: "50% 68%",
+        transform: "scale(1.22)",
+        transformOrigin: "0% 58%",
+      },
     },
     {
       id: "photo-06",
@@ -274,6 +353,11 @@ export const WEDDING_DATA = {
       caption: "Tựa vào nhau đi hết đường dài",
       chapter: "woodland",
       chapterLabel: "Rừng Hoàng Hôn",
+      frameStyle: {
+        objectPosition: "50% 82%",
+        transform: "scale(1.18)",
+        transformOrigin: "0% 65%",
+      },
     },
     {
       id: "photo-07",
@@ -283,6 +367,11 @@ export const WEDDING_DATA = {
       caption: "Ánh nhìn không giấu nổi niềm vui",
       chapter: "woodland",
       chapterLabel: "Rừng Hoàng Hôn",
+      frameStyle: {
+        objectPosition: "50% 65%",
+        transform: "scale(1.08)",
+        transformOrigin: "0% 55%",
+      },
     },
     {
       id: "photo-08",
@@ -292,6 +381,9 @@ export const WEDDING_DATA = {
       caption: "Bình yên trong vòng tay nhau",
       chapter: "woodland",
       chapterLabel: "Rừng Hoàng Hôn",
+      frameStyle: {
+        objectPosition: "50% 35%",
+      },
     },
     {
       id: "photo-09",
@@ -301,6 +393,11 @@ export const WEDDING_DATA = {
       caption: "Dịu êm giữa khu rừng xanh",
       chapter: "woodland",
       chapterLabel: "Rừng Hoàng Hôn",
+      frameStyle: {
+        objectPosition: "50% 55%",
+        transform: "scale(1.52)",
+        transformOrigin: "0% 36%",
+      },
     },
     {
       id: "photo-10",
@@ -310,6 +407,9 @@ export const WEDDING_DATA = {
       caption: "Hân hoan đón chào ngày mới",
       chapter: "studio",
       chapterLabel: "Studio Trắng",
+      frameStyle: {
+        objectPosition: "50% 80%",
+      },
     },
     {
       id: "photo-11",
@@ -319,6 +419,11 @@ export const WEDDING_DATA = {
       caption: "Lời chào trân trọng tới quan khách",
       chapter: "studio",
       chapterLabel: "Studio Trắng",
+      frameStyle: {
+        objectPosition: "50% 85%",
+        transform: "scale(1.04)",
+        transformOrigin: "0% 65%",
+      },
     },
     {
       id: "photo-12",
@@ -328,6 +433,9 @@ export const WEDDING_DATA = {
       caption: "Nét truyền thống Á Đông",
       chapter: "aodai",
       chapterLabel: "Áo Dài Đỏ",
+      frameStyle: {
+        objectPosition: "50% 100%",
+      },
     },
     {
       id: "photo-13",
@@ -338,6 +446,9 @@ export const WEDDING_DATA = {
       chapter: "aodai",
       chapterLabel: "Áo Dài Đỏ",
       featured: true,
+      frameStyle: {
+        objectPosition: "50% 100%",
+      },
     },
   ] satisfies WeddingPhoto[],
 

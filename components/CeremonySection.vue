@@ -12,10 +12,34 @@ import { WEDDING_DATA, type CeremonyEvent } from "~/data/wedding";
 const { downloadCalendarEvent } = useWeddingCalendar();
 
 function handleSaveCeremony(ceremony: CeremonyEvent) {
+  const scheduleSummary = ceremony.schedule
+    .map((slot) => `${slot.label}: ${slot.time}${slot.note ? ` — ${slot.note}` : ""}`)
+    .join(" | ");
+  const location = `${ceremony.locationName}, ${ceremony.address}`;
+  const slotEvents = ceremony.schedule
+    .filter((slot) => slot.calendarStartIso && slot.calendarEndIso)
+    .map((slot) => ({
+      title: `${slot.label} — Phùng Quang Công & Nguyễn Thị Huyền`,
+      description: `${ceremony.sideLabel} tại ${ceremony.address}. ${scheduleSummary}.`,
+      location,
+      startIso: slot.calendarStartIso!,
+      endIso: slot.calendarEndIso!,
+    }));
+
+  const [first, ...rest] = slotEvents;
+  if (first) {
+    downloadCalendarEvent({
+      ...first,
+      additionalEvents: rest,
+      filename: `hon-le-${ceremony.id}-cong-huyen-2027`,
+    });
+    return;
+  }
+
   downloadCalendarEvent({
     title: `${ceremony.title} — Phùng Quang Công & Nguyễn Thị Huyền`,
     description: `${ceremony.sideLabel} tại ${ceremony.address}. ${ceremony.dateDisplay} (${ceremony.lunarDate}).`,
-    location: `${ceremony.locationName}, ${ceremony.address}`,
+    location,
     startIso: ceremony.calendarStartIso,
     endIso: ceremony.calendarEndIso,
     filename: `hon-le-${ceremony.id}-cong-huyen-2027`,
@@ -36,8 +60,10 @@ function handleSaveCeremony(ceremony: CeremonyEvent) {
           Thời gian &amp; Địa điểm Hôn lễ
         </h2>
         <p class="mt-4 text-base leading-relaxed text-[#554A44]">
-          Hôn lễ được tổ chức vào ngày
-          <strong class="font-semibold text-[#6E111E]">01/01/2027</strong>
+          Tiệc mừng và hôn lễ được tổ chức vào ngày
+          <strong class="font-semibold text-[#6E111E]"
+            >31/12/2026 – 01/01/2027</strong
+          >
           tại cả hai gia đình Nhà trai và Nhà gái. Kính mong Quý khách sắp xếp
           thời gian chung vui cùng gia đình.
         </p>
@@ -69,7 +95,11 @@ function handleSaveCeremony(ceremony: CeremonyEvent) {
                 <span>{{ ceremony.sideLabel }}</span>
               </span>
               <span class="text-sm font-medium text-[#554A44] tabular-nums">
-                {{ ceremony.weekday }}, {{ ceremony.dateDisplay }}
+                {{
+                  ceremony.weekday
+                    ? `${ceremony.weekday}, ${ceremony.dateDisplay}`
+                    : ceremony.dateDisplay
+                }}
               </span>
             </div>
 
@@ -81,10 +111,11 @@ function handleSaveCeremony(ceremony: CeremonyEvent) {
                   aria-hidden="true"
                 />
                 <span>
-                  <strong class="font-medium text-[#1E1916]"
-                    >{{ ceremony.weekday }}, ngày
-                    {{ ceremony.dateDisplay }}</strong
-                  >
+                  <strong class="font-medium text-[#1E1916]">{{
+                    ceremony.weekday
+                      ? `${ceremony.weekday}, ngày ${ceremony.dateDisplay}`
+                      : `Ngày ${ceremony.dateDisplay}`
+                  }}</strong>
                   · {{ ceremony.lunarDate }}
                 </span>
               </p>
@@ -120,7 +151,7 @@ function handleSaveCeremony(ceremony: CeremonyEvent) {
                 </span>
               </div>
 
-              <ol class="space-y-3.5">
+              <ol class="space-y-4">
                 <li
                   v-for="slot in ceremony.schedule"
                   :key="slot.time + slot.label"
@@ -131,7 +162,15 @@ function handleSaveCeremony(ceremony: CeremonyEvent) {
                   >
                     {{ slot.time }}
                   </span>
-                  <span class="text-[#1E1916]">{{ slot.label }}</span>
+                  <div class="min-w-0">
+                    <p class="font-medium text-[#1E1916]">{{ slot.label }}</p>
+                    <p
+                      v-if="slot.note"
+                      class="mt-0.5 text-xs text-[#554A44] tabular-nums"
+                    >
+                      {{ slot.note }}
+                    </p>
+                  </div>
                 </li>
               </ol>
 

@@ -253,18 +253,21 @@ onBeforeUnmount(() => {
             @click="handleCardClick(index)"
           >
             <div class="relative overflow-hidden">
-              <img
-                :src="photo.thumbSrc"
-                :srcset="`${photo.thumbSrc} 680w, ${photo.src} 1280w`"
-                sizes="(max-width: 640px) 78vw, 328px"
-                :alt="photo.alt"
-                width="680"
-                height="1020"
-                loading="lazy"
-                decoding="async"
-                draggable="false"
-                class="aspect-[2/3] w-full object-cover object-top transition duration-700 ease-out group-hover:scale-[1.035]"
-              >
+              <div class="transition duration-700 ease-out group-hover:scale-[1.035]">
+                <img
+                  :src="photo.thumbSrc"
+                  :srcset="`${photo.thumbSrc} 680w, ${photo.src} 1280w`"
+                  sizes="(max-width: 640px) 78vw, 328px"
+                  :alt="photo.alt"
+                  width="680"
+                  height="1020"
+                  loading="lazy"
+                  decoding="async"
+                  draggable="false"
+                  :style="photo.frameStyle"
+                  class="aspect-[3/4] w-full object-cover"
+                >
+              </div>
               <span
                 class="absolute top-3.5 right-3.5 flex h-9 w-9 items-center justify-center rounded-full bg-[#1E1916]/75 text-[#FAF5ED] opacity-0 transition duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
                 aria-hidden="true"

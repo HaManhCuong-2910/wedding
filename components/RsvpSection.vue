@@ -161,7 +161,7 @@ function resetForm() {
             <p class="mx-auto mt-3 max-w-md text-sm leading-relaxed text-[#554A44]">
               Thông tin tham dự và lời chúc của bạn đã được ghi nhận
               <span v-if="syncedToSheet">và đồng bộ trực tiếp vào Google Sheet của gia đình</span>.
-              Hẹn gặp bạn trong ngày vui 01/01/2027!
+              Hẹn gặp bạn trong ngày vui 31/12/2026 – 01/01/2027!
             </p>
             <button
               type="button"

@@ -1,10 +1,14 @@
-export interface CalendarEventInput {
+export interface CalendarEventItem {
   title: string
   description: string
   location: string
   startIso: string
   endIso: string
+}
+
+export interface CalendarEventInput extends CalendarEventItem {
   filename: string
+  additionalEvents?: CalendarEventItem[]
 }
 
 function formatIcsUtc(iso: string): string {
@@ -31,9 +35,20 @@ export function useWeddingCalendar() {
     if (typeof window === 'undefined') return
 
     const nowUtc = formatIcsUtc(new Date().toISOString())
-    const startUtc = formatIcsUtc(event.startIso)
-    const endUtc = formatIcsUtc(event.endIso)
-    const uid = `${event.filename}-${Date.now()}@conghuyen2027.wedding`
+    const timestamp = Date.now()
+    const items: CalendarEventItem[] = [event, ...(event.additionalEvents ?? [])]
+
+    const vevents = items.flatMap((item, idx) => [
+      'BEGIN:VEVENT',
+      `UID:${event.filename}-${idx}-${timestamp}@conghuyen2027.wedding`,
+      `DTSTAMP:${nowUtc}`,
+      `DTSTART:${formatIcsUtc(item.startIso)}`,
+      `DTEND:${formatIcsUtc(item.endIso)}`,
+      `SUMMARY:${escapeIcsText(item.title)}`,
+      `DESCRIPTION:${escapeIcsText(item.description)}`,
+      `LOCATION:${escapeIcsText(item.location)}`,
+      'END:VEVENT',
+    ])
 
     const icsContent = [
       'BEGIN:VCALENDAR',
@@ -41,15 +56,7 @@ export function useWeddingCalendar() {
       'PRODID:-//Phung Quang Cong & Nguyen Thi Huyen//Wedding 2027//VI',
       'CALSCALE:GREGORIAN',
       'METHOD:PUBLISH',
-      'BEGIN:VEVENT',
-      `UID:${uid}`,
-      `DTSTAMP:${nowUtc}`,
-      `DTSTART:${startUtc}`,
-      `DTEND:${endUtc}`,
-      `SUMMARY:${escapeIcsText(event.title)}`,
-      `DESCRIPTION:${escapeIcsText(event.description)}`,
-      `LOCATION:${escapeIcsText(event.location)}`,
-      'END:VEVENT',
+      ...vevents,
       'END:VCALENDAR',
     ].join('\r\n')
 

@@ -64,7 +64,7 @@ import { WEDDING_DATA } from '~/data/wedding'
               height="1020"
               loading="lazy"
               decoding="async"
-              class="aspect-[2/3] w-full object-cover object-top"
+              class="aspect-[4/5] w-full object-cover object-bottom"
             >
           </figure>
         </div>
@@ -113,7 +113,7 @@ import { WEDDING_DATA } from '~/data/wedding'
                 height="1020"
                 loading="lazy"
                 decoding="async"
-                class="aspect-[3/4] w-full rounded-lg object-cover object-top"
+                class="aspect-[3/4] w-full rounded-lg object-cover object-bottom"
               >
             </figure>
 
@@ -130,7 +130,7 @@ import { WEDDING_DATA } from '~/data/wedding'
                 height="1020"
                 loading="lazy"
                 decoding="async"
-                class="aspect-[3/4] w-full rounded-lg object-cover object-top"
+                class="aspect-[3/4] w-full rounded-lg object-cover object-[50%_80%]"
               >
             </figure>
           </div>

@@ -7,17 +7,55 @@ const musicPlaying = ref(false)
 const mistReplayKey = ref(0)
 const musicPlayerRef = ref<{ startFromGesture: () => void; togglePlay: () => void } | null>(null)
 
-useSeoMeta({
-  title: () =>
-    `Thiệp Cưới — ${WEDDING_DATA.couple.groomFullName} & ${WEDDING_DATA.couple.brideFullName} | 01.01.2027`,
-  ogTitle: () =>
-    `Thiệp Cưới — ${WEDDING_DATA.couple.groomFullName} & ${WEDDING_DATA.couple.brideFullName} (01.01.2027)`,
-  description:
-    'Trân trọng kính mời Quý khách tới chung vui Lễ Thành Hôn của Phùng Quang Công và Nguyễn Thị Huyền ngày 01/01/2027.',
-  ogDescription:
-    'Kính mời Quý khách chung vui trong ngày trọng đại của Phùng Quang Công & Nguyễn Thị Huyền vào ngày 01/01/2027 tại Bắc Ninh và Lạng Sơn.',
-  ogImage: WEDDING_DATA.ogImage,
-  twitterCard: 'summary_large_image',
+const runtimeConfig = useRuntimeConfig()
+const route = useRoute()
+
+const siteOrigin = (
+  runtimeConfig.public.siteUrl || 'https://conghuyenwedding.chcode.store'
+).replace(/\/+$/, '')
+
+const pageUrl = computed(() => `${siteOrigin}${route.path || '/'}`)
+const ogImageUrl = /^https?:\/\//i.test(WEDDING_DATA.ogImage)
+  ? WEDDING_DATA.ogImage
+  : `${siteOrigin}${WEDDING_DATA.ogImage}`
+
+const seoTitle = `Thiệp Cưới — ${WEDDING_DATA.couple.groomFullName} & ${WEDDING_DATA.couple.brideFullName} | 01.01.2027`
+const ogTitle = `Thiệp Cưới — ${WEDDING_DATA.couple.groomFullName} & ${WEDDING_DATA.couple.brideFullName} (01.01.2027)`
+const seoDescription =
+  'Trân trọng kính mời Quý khách tới chung vui Lễ Vu Quy & Lễ Thành Hôn của Phùng Quang Công và Nguyễn Thị Huyền (31/12/2026 – 01/01/2027).'
+const ogDescription =
+  'Kính mời Quý khách chung vui trong ngày trọng đại của Phùng Quang Công & Nguyễn Thị Huyền vào ngày 31/12/2026 – 01/01/2027 tại Bắc Ninh và Lạng Sơn.'
+const ogImageAlt = `Thiệp cưới ${WEDDING_DATA.couple.groomFullName} và ${WEDDING_DATA.couple.brideFullName} — 01.01.2027`
+const ogSiteName = `Thiệp Cưới ${WEDDING_DATA.couple.groomShortName} & ${WEDDING_DATA.couple.brideShortName}`
+
+useHead({
+  title: seoTitle,
+  meta: [
+    // tagPriority: 15 puts all OG/Twitter tags right after <title> (10)
+    // and BEFORE Nuxt's ~86 KB inlined <style> tags (60) so Zalo/Messenger crawlers always see them immediately.
+    { name: 'description', content: seoDescription, tagPriority: 15 },
+    { property: 'og:type', content: 'website', tagPriority: 15 },
+    { property: 'og:locale', content: 'vi_VN', tagPriority: 15 },
+    { property: 'og:site_name', content: ogSiteName, tagPriority: 15 },
+    { property: 'og:url', content: pageUrl, tagPriority: 15 },
+    { property: 'og:title', content: ogTitle, tagPriority: 15 },
+    { property: 'og:description', content: ogDescription, tagPriority: 15 },
+    { property: 'og:image', content: ogImageUrl, tagPriority: 15 },
+    { property: 'og:image:secure_url', content: ogImageUrl, tagPriority: 15 },
+    { property: 'og:image:type', content: 'image/jpeg', tagPriority: 15 },
+    { property: 'og:image:width', content: '1200', tagPriority: 15 },
+    { property: 'og:image:height', content: '630', tagPriority: 15 },
+    { property: 'og:image:alt', content: ogImageAlt, tagPriority: 15 },
+    { name: 'twitter:card', content: 'summary_large_image', tagPriority: 15 },
+    { name: 'twitter:title', content: ogTitle, tagPriority: 15 },
+    { name: 'twitter:description', content: ogDescription, tagPriority: 15 },
+    { name: 'twitter:image', content: ogImageUrl, tagPriority: 15 },
+    { name: 'twitter:image:alt', content: ogImageAlt, tagPriority: 15 },
+  ],
+  link: [
+    { rel: 'canonical', href: pageUrl, tagPriority: 16 },
+    { rel: 'image_src', href: ogImageUrl, tagPriority: 16 },
+  ],
 })
 
 function toggleHearts() {
