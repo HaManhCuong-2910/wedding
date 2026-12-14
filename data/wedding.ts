@@ -1,9 +1,3 @@
-export interface PhotoFrameStyle {
-  objectPosition: string;
-  transform?: string;
-  transformOrigin?: string;
-}
-
 export interface WeddingPhoto {
   id: string;
   src: string;
@@ -13,7 +7,6 @@ export interface WeddingPhoto {
   chapter: "woodland" | "aodai" | "studio";
   chapterLabel: string;
   featured?: boolean;
-  frameStyle?: PhotoFrameStyle;
 }
 
 export interface CeremonyEvent {
@@ -48,7 +41,6 @@ export interface LoveStoryChapter {
   photoSrc: string;
   photoThumbSrc: string;
   photoAlt: string;
-  frameStyle?: PhotoFrameStyle;
 }
 
 function photoPair(slug: string) {
@@ -184,11 +176,6 @@ export const WEDDING_DATA = {
         .thumb,
       photoAlt:
         "Quang Công và Nguyễn Thị Huyền mỉm cười nhìn nhau dưới tán cây ngập nắng",
-      frameStyle: {
-        objectPosition: "50% 65%",
-        transform: "scale(1.08)",
-        transformOrigin: "0% 55%",
-      },
     },
     {
       id: "falling-in-love",
@@ -200,11 +187,6 @@ export const WEDDING_DATA = {
       photoThumbSrc: photoPair("2aoboriporucsaz10wdimluff1rlbikuyblvfjem3")
         .thumb,
       photoAlt: "Chú rể nắm tay cô dâu xoay vòng giữa khu rừng nắng chiều",
-      frameStyle: {
-        objectPosition: "50% 100%",
-        transform: "scale(1.38)",
-        transformOrigin: "0% 100%",
-      },
     },
     {
       id: "wedding-day",
@@ -217,9 +199,6 @@ export const WEDDING_DATA = {
         .thumb,
       photoAlt:
         "Phùng Quang Công và Nguyễn Thị Huyền diện áo dài đỏ cầm đèn Song Hỷ",
-      frameStyle: {
-        objectPosition: "50% 100%",
-      },
     },
   ] satisfies LoveStoryChapter[],
 
@@ -232,11 +211,6 @@ export const WEDDING_DATA = {
       caption: "Dáng vẻ rạng ngời bên nhau",
       chapter: "woodland",
       chapterLabel: "Rừng Hoàng Hôn",
-      frameStyle: {
-        objectPosition: "50% 100%",
-        transform: "scale(1.12)",
-        transformOrigin: "0% 85%",
-      },
     },
     {
       id: "photo-02",
@@ -246,11 +220,6 @@ export const WEDDING_DATA = {
       caption: "Nụ cười trong nắng sớm",
       chapter: "woodland",
       chapterLabel: "Rừng Hoàng Hôn",
-      frameStyle: {
-        objectPosition: "50% 75%",
-        transform: "scale(1.06)",
-        transformOrigin: "0% 60%",
-      },
     },
     {
       id: "photo-03",
@@ -260,11 +229,6 @@ export const WEDDING_DATA = {
       caption: "Điệu khiêu vũ giữa chiều vàng",
       chapter: "woodland",
       chapterLabel: "Rừng Hoàng Hôn",
-      frameStyle: {
-        objectPosition: "50% 100%",
-        transform: "scale(1.38)",
-        transformOrigin: "0% 100%",
-      },
     },
     {
       id: "photo-04",
@@ -274,9 +238,6 @@ export const WEDDING_DATA = {
       caption: "Kỷ vật ước hẹn trăm năm",
       chapter: "woodland",
       chapterLabel: "Rừng Hoàng Hôn",
-      frameStyle: {
-        objectPosition: "50% 45%",
-      },
     },
     {
       id: "photo-05",
@@ -287,11 +248,6 @@ export const WEDDING_DATA = {
       chapter: "woodland",
       chapterLabel: "Rừng Hoàng Hôn",
       featured: true,
-      frameStyle: {
-        objectPosition: "50% 68%",
-        transform: "scale(1.22)",
-        transformOrigin: "0% 58%",
-      },
     },
     {
       id: "photo-06",
@@ -301,11 +257,6 @@ export const WEDDING_DATA = {
       caption: "Tựa vào nhau đi hết đường dài",
       chapter: "woodland",
       chapterLabel: "Rừng Hoàng Hôn",
-      frameStyle: {
-        objectPosition: "50% 82%",
-        transform: "scale(1.18)",
-        transformOrigin: "0% 65%",
-      },
     },
     {
       id: "photo-07",
@@ -315,11 +266,6 @@ export const WEDDING_DATA = {
       caption: "Ánh nhìn không giấu nổi niềm vui",
       chapter: "woodland",
       chapterLabel: "Rừng Hoàng Hôn",
-      frameStyle: {
-        objectPosition: "50% 65%",
-        transform: "scale(1.08)",
-        transformOrigin: "0% 55%",
-      },
     },
     {
       id: "photo-08",
@@ -329,9 +275,6 @@ export const WEDDING_DATA = {
       caption: "Bình yên trong vòng tay nhau",
       chapter: "woodland",
       chapterLabel: "Rừng Hoàng Hôn",
-      frameStyle: {
-        objectPosition: "50% 35%",
-      },
     },
     {
       id: "photo-09",
@@ -341,11 +284,6 @@ export const WEDDING_DATA = {
       caption: "Dịu êm giữa khu rừng xanh",
       chapter: "woodland",
       chapterLabel: "Rừng Hoàng Hôn",
-      frameStyle: {
-        objectPosition: "50% 55%",
-        transform: "scale(1.52)",
-        transformOrigin: "0% 36%",
-      },
     },
     {
       id: "photo-10",
@@ -355,9 +293,6 @@ export const WEDDING_DATA = {
       caption: "Hân hoan đón chào ngày mới",
       chapter: "studio",
       chapterLabel: "Studio Trắng",
-      frameStyle: {
-        objectPosition: "50% 80%",
-      },
     },
     {
       id: "photo-11",
@@ -367,11 +302,6 @@ export const WEDDING_DATA = {
       caption: "Lời chào trân trọng tới quan khách",
       chapter: "studio",
       chapterLabel: "Studio Trắng",
-      frameStyle: {
-        objectPosition: "50% 85%",
-        transform: "scale(1.04)",
-        transformOrigin: "0% 65%",
-      },
     },
     {
       id: "photo-12",
@@ -381,9 +311,6 @@ export const WEDDING_DATA = {
       caption: "Nét truyền thống Á Đông",
       chapter: "aodai",
       chapterLabel: "Áo Dài Đỏ",
-      frameStyle: {
-        objectPosition: "50% 100%",
-      },
     },
     {
       id: "photo-13",
@@ -394,9 +321,6 @@ export const WEDDING_DATA = {
       chapter: "aodai",
       chapterLabel: "Áo Dài Đỏ",
       featured: true,
-      frameStyle: {
-        objectPosition: "50% 100%",
-      },
     },
   ] satisfies WeddingPhoto[],
 

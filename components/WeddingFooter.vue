@@ -17,17 +17,15 @@ const emit = defineEmits<{
     <div class="mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
       <div v-reveal="{ variant: 'scale' }" class="mx-auto w-32 sm:w-36">
         <div class="overflow-hidden rounded-t-full rounded-b-xl border border-[#DEC18A]/45 p-1.5">
-          <div class="overflow-hidden rounded-t-full rounded-b-lg">
-            <img
-              :src="WEDDING_DATA.coupleAccentThumbs.footerVignette"
-              alt="Phùng Quang Công và Nguyễn Thị Huyền tựa vào nhau giữa khu rừng xanh"
-              width="680"
-              height="1020"
-              loading="lazy"
-              decoding="async"
-              class="aspect-[2/3] w-full scale-[1.65] object-cover object-center origin-[0%_34%]"
-            >
-          </div>
+          <img
+            :src="WEDDING_DATA.coupleAccentThumbs.footerVignette"
+            alt="Phùng Quang Công và Nguyễn Thị Huyền tựa vào nhau giữa khu rừng xanh"
+            width="680"
+            height="1020"
+            loading="lazy"
+            decoding="async"
+            class="aspect-[2/3] w-full rounded-t-full rounded-b-lg object-cover object-top"
+          >
         </div>
       </div>
 

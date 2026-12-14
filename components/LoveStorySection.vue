@@ -33,20 +33,17 @@ import { WEDDING_DATA } from '~/data/wedding'
             <figure
               class="overflow-hidden rounded-2xl border border-[#1E1916]/10 bg-[#F2EBE0] p-2.5 shadow-[var(--shadow-editorial)]"
             >
-              <div class="overflow-hidden rounded-xl">
-                <img
-                  :src="chapter.photoThumbSrc"
-                  :srcset="`${chapter.photoThumbSrc} 680w, ${chapter.photoSrc} 1280w`"
-                  sizes="(max-width: 1024px) 92vw, 460px"
-                  :alt="chapter.photoAlt"
-                  width="680"
-                  height="1020"
-                  loading="lazy"
-                  decoding="async"
-                  :style="chapter.frameStyle"
-                  class="aspect-[3/4] w-full object-cover"
-                >
-              </div>
+              <img
+                :src="chapter.photoThumbSrc"
+                :srcset="`${chapter.photoThumbSrc} 680w, ${chapter.photoSrc} 1280w`"
+                sizes="(max-width: 1024px) 92vw, 460px"
+                :alt="chapter.photoAlt"
+                width="680"
+                height="1020"
+                loading="lazy"
+                decoding="async"
+                class="aspect-[3/4] w-full rounded-xl object-cover object-top"
+              >
             </figure>
           </div>
 

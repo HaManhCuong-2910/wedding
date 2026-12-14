@@ -52,7 +52,7 @@ import { WEDDING_DATA } from '~/data/wedding'
         </div>
 
         <!-- Secondary diptych pairing: Ao Dai formal & Alabaster Studio -->
-        <div class="grid grid-cols-2 gap-4 sm:gap-6">
+        <div class="mx-auto grid max-w-[620px] grid-cols-2 gap-4 sm:gap-6">
           <figure
             v-reveal="{ variant: 'scale', delay: 120 }"
             class="overflow-hidden rounded-xl border border-[#1E1916]/10 bg-[#FBF8F3] p-2 shadow-[var(--shadow-card)]"
@@ -60,13 +60,13 @@ import { WEDDING_DATA } from '~/data/wedding'
             <img
               :src="WEDDING_DATA.coupleAccentThumbs.aodaiFormal"
               :srcset="`${WEDDING_DATA.coupleAccentThumbs.aodaiFormal} 680w, ${WEDDING_DATA.coupleAccentPhotos.aodaiFormal} 1280w`"
-              sizes="(max-width: 640px) 45vw, 430px"
+              sizes="(max-width: 640px) 45vw, 290px"
               alt="Phùng Quang Công và Nguyễn Thị Huyền rạng rỡ trong tà áo dài đỏ"
               width="680"
               height="1020"
               loading="lazy"
               decoding="async"
-              class="aspect-[3/4] w-full rounded-lg object-cover object-bottom"
+              class="aspect-[3/4] w-full rounded-lg object-cover object-top"
             >
           </figure>
 
@@ -77,13 +77,13 @@ import { WEDDING_DATA } from '~/data/wedding'
             <img
               :src="WEDDING_DATA.coupleAccentThumbs.studioWave"
               :srcset="`${WEDDING_DATA.coupleAccentThumbs.studioWave} 680w, ${WEDDING_DATA.coupleAccentPhotos.studioWave} 1280w`"
-              sizes="(max-width: 640px) 45vw, 430px"
+              sizes="(max-width: 640px) 45vw, 290px"
               alt="Cô dâu chú rể tươi cười vẫy chào khách mời trong studio hoa trắng"
               width="680"
               height="1020"
               loading="lazy"
               decoding="async"
-              class="aspect-[3/4] w-full rounded-lg object-cover object-[50%_80%]"
+              class="aspect-[3/4] w-full rounded-lg object-cover object-top"
             >
           </figure>
         </div>

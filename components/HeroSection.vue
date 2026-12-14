@@ -108,19 +108,17 @@ const guestName = computed(() => {
             <figure
               class="relative overflow-hidden rounded-t-[15.5rem] rounded-b-2xl bg-[#16221C] shadow-[0_28px_60px_-24px_rgba(30,25,22,0.38)]"
             >
-              <div class="overflow-hidden rounded-t-[15.5rem]">
-                <img
-                  :src="WEDDING_DATA.heroPhotoThumb"
-                  :srcset="`${WEDDING_DATA.heroPhotoThumb} 680w, ${WEDDING_DATA.heroPhoto} 1280w`"
-                  sizes="(max-width: 640px) 260px, (max-width: 1024px) 360px, 500px"
-                  :alt="WEDDING_DATA.heroPhotoAlt"
-                  width="680"
-                  height="1020"
-                  fetchpriority="high"
-                  decoding="async"
-                  class="aspect-[4/4.3] max-h-[34vh] w-full scale-[1.22] object-cover object-[50%_36%] origin-[0%_35%] sm:aspect-[4/4.8] sm:max-h-[44vh] sm:object-[50%_46%] sm:origin-[0%_48%] lg:aspect-[2/3] lg:max-h-[76vh] lg:object-[50%_48%] lg:origin-[0%_64%]"
-                >
-              </div>
+              <img
+                :src="WEDDING_DATA.heroPhotoThumb"
+                :srcset="`${WEDDING_DATA.heroPhotoThumb} 680w, ${WEDDING_DATA.heroPhoto} 1280w`"
+                sizes="(max-width: 640px) 260px, (max-width: 1024px) 360px, 500px"
+                :alt="WEDDING_DATA.heroPhotoAlt"
+                width="680"
+                height="1020"
+                fetchpriority="high"
+                decoding="async"
+                class="aspect-[4/4.3] max-h-[34vh] w-full object-cover object-[50%_22%] sm:aspect-[4/4.8] sm:max-h-[44vh] lg:aspect-[2/3] lg:max-h-[76vh] lg:object-top"
+              >
               <figcaption
                 class="flex items-center justify-between gap-2 bg-[#16221C] px-3.5 py-2 text-[10px] tracking-[0.1em] text-[#E2D5C5] uppercase tabular-nums sm:px-5 sm:py-3 sm:text-xs sm:tracking-[0.14em]"
               >
