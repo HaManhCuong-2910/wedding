@@ -1,0 +1,46 @@
+<div class="wedding-spa-loader" role="status" aria-label="Đang tải thiệp cưới">
+  <img
+    src="/favicon.png?v=2"
+    alt="Phùng Quang Công & Nguyễn Thị Huyền"
+    width="84"
+    height="84"
+    class="wedding-spa-loader__logo"
+  />
+</div>
+<style>
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background: #580c17;
+  }
+
+  .wedding-spa-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(160deg, #741220 0%, #580c17 55%, #3e0710 100%);
+  }
+
+  .wedding-spa-loader__logo {
+    width: 84px;
+    height: 84px;
+    object-fit: contain;
+    animation: weddingLoaderPulse 1.6s ease-in-out infinite;
+  }
+
+  @keyframes weddingLoaderPulse {
+    0%,
+    100% {
+      opacity: 0.96;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.65;
+      transform: scale(0.95);
+    }
+  }
+</style>

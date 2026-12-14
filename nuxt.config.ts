@@ -2,6 +2,7 @@
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
+  spaLoadingTemplate: 'spa-loading-template.html',
 
   css: ['~/assets/css/main.css'],
 
@@ -34,9 +35,10 @@ export default defineNuxtConfig({
         { name: 'theme-color', content: '#6E111E' },
       ],
       link: [
-        { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
-        { rel: 'icon', type: 'image/png', sizes: '192x192', href: '/favicon.png' },
-        { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' },
+        { key: 'favicon-png', rel: 'icon', type: 'image/png', sizes: '192x192', href: '/favicon.png?v=2' },
+        { key: 'favicon-ico', rel: 'icon', type: 'image/x-icon', href: '/favicon.ico?v=2' },
+        { key: 'shortcut-icon', rel: 'shortcut icon', type: 'image/x-icon', href: '/favicon.ico?v=2' },
+        { key: 'apple-touch-icon', rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png?v=2' },
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
         {
           rel: 'preconnect',

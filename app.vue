@@ -53,6 +53,10 @@ useHead({
     { name: 'twitter:image:alt', content: ogImageAlt, tagPriority: 15 },
   ],
   link: [
+    { key: 'favicon-png', rel: 'icon', type: 'image/png', sizes: '192x192', href: '/favicon.png?v=2', tagPriority: 12 },
+    { key: 'favicon-ico', rel: 'icon', type: 'image/x-icon', href: '/favicon.ico?v=2', tagPriority: 12 },
+    { key: 'shortcut-icon', rel: 'shortcut icon', type: 'image/x-icon', href: '/favicon.ico?v=2', tagPriority: 12 },
+    { key: 'apple-touch-icon', rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png?v=2', tagPriority: 12 },
     { rel: 'canonical', href: pageUrl, tagPriority: 16 },
     { rel: 'image_src', href: ogImageUrl, tagPriority: 16 },
   ],
