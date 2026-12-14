@@ -69,16 +69,6 @@ export const WEDDING_DATA = {
       "Người luôn lặng lẽ ở phía sau che chở, mang theo sự dịu dàng, vững chãi và nụ cười ấm áp — là chốn bình yên nhất để em tựa vào qua mọi năm tháng.",
     brideBio:
       "Không chỉ là người yêu thương và chăm sóc anh từng chút mỗi ngày, em còn là hậu phương vững chắc, là nguồn động lực để anh cố gắng trở thành phiên bản tốt hơn của chính mình",
-    groomParents: {
-      title: "Nhà Trai",
-      father: "Ông Phùng Quang Chiến",
-      mother: "Bà Hoàng Thị Nhung",
-    },
-    brideParents: {
-      title: "Nhà Gái",
-      father: "Ông Nguyễn Danh Vụ",
-      mother: "Bà Nguyễn Thị Thu",
-    },
   },
 
   date: {
@@ -103,13 +93,11 @@ export const WEDDING_DATA = {
     "Chú rể Phùng Quang Công và cô dâu Nguyễn Thị Huyền dưới nắng hoàng hôn xuyên qua khăn voan trắng",
   coupleAccentPhotos: {
     aodaiFormal: photoPair("2aoboripp39mfn9xf4efpambhfyxwme9xjrrqray12").full,
-    aodaiLantern: photoPair("2aoboripp3dbth4w28gsguscopbqfffzivodg58s13").full,
     studioWave: photoPair("2aoboripp3bcappltpjev0x3vjkgkztvywzy86c010").full,
     footerVignette: photoPair("2aoboripoxnile3zrtxqwtzujobz1pexqp352uyi9").full,
   },
   coupleAccentThumbs: {
     aodaiFormal: photoPair("2aoboripp39mfn9xf4efpambhfyxwme9xjrrqray12").thumb,
-    aodaiLantern: photoPair("2aoboripp3dbth4w28gsguscopbqfffzivodg58s13").thumb,
     studioWave: photoPair("2aoboripp3bcappltpjev0x3vjkgkztvywzy86c010").thumb,
     footerVignette: photoPair("2aoboripoxnile3zrtxqwtzujobz1pexqp352uyi9")
       .thumb,
@@ -188,9 +176,9 @@ export const WEDDING_DATA = {
     {
       id: "first-meet",
       period: "Khởi đầu",
-      title: "Lần chạm mặt giữa triệu người qua",
+      title: "Bắt đầu từ những ngày tháng thanh xuân",
       excerpt:
-        "Không ồn ào, chẳng hẹn trước — chỉ là một lần tình cờ chạm ánh mắt giữa nhịp sống hối hả, để rồi nụ cười ấy cứ lặng lẽ ở lại trong tim và hóa thành thương nhớ mỗi ngày.",
+        "Đi làm thêm thời sinh viên để tích góp trải nghiệm, ai ngờ lại tìm thấy luôn người bạn đời. Chẳng ngờ cái duyên tình cờ ấy lại đi cùng nhau đến tận hôm nay",
       photoSrc: photoPair("2aoboripowo5ttacdy1pf5efbqqrvtkikyo0isoe7").full,
       photoThumbSrc: photoPair("2aoboripowo5ttacdy1pf5efbqqrvtkikyo0isoe7")
         .thumb,
@@ -205,9 +193,9 @@ export const WEDDING_DATA = {
     {
       id: "falling-in-love",
       period: "Đồng hành",
-      title: "Những tháng ngày bình yên có nhau",
+      title: "7 năm một hành trình bên nhau",
       excerpt:
-        "Yêu nhau hóa ra thật giản dị: là những buổi chiều cùng đón hoàng hôn, những câu chuyện nhỏ không đầu không cuối, và cảm giác dù ngoài kia có bộn bề đến đâu, chỉ cần nắm tay nhau là thấy đủ đầy.",
+        "7 năm không quá dài cho một đời người, nhưng đủ để hai đứa cùng nhau đi qua biết bao giai đoạn — có những ngày rực rỡ tiếng cười, cũng có những lúc chông chênh, thử thách. Điều tuyệt vời nhất là sau tất cả, mình vẫn chọn nắm chặt tay nhau để bước tiếp",
       photoSrc: photoPair("2aoboriporucsaz10wdimluff1rlbikuyblvfjem3").full,
       photoThumbSrc: photoPair("2aoboriporucsaz10wdimluff1rlbikuyblvfjem3")
         .thumb,
@@ -219,31 +207,18 @@ export const WEDDING_DATA = {
       },
     },
     {
-      id: "proposal",
-      period: "Lời hứa",
-      title: "Chiếc nhẫn nhỏ và lời hẹn trăm năm",
-      excerpt:
-        "Giây phút chiếc nhẫn được lồng vào tay cùng cái gật đầu rạng rỡ, cả hai hiểu rằng mọi dịu dàng đẹp nhất của thanh xuân đều là để dành cho nhau — hôm nay và mãi về sau.",
-      photoSrc: photoPair("2aoboripos4njiix6ovqfxkt5o0rp2fsqbyzvsak4").full,
-      photoThumbSrc: photoPair("2aoboripos4njiix6ovqfxkt5o0rp2fsqbyzvsak4")
-        .thumb,
-      photoAlt: "Quang Công và Nguyễn Thị Huyền rạng rỡ khoe nhẫn cưới",
-      frameStyle: {
-        objectPosition: "50% 45%",
-      },
-    },
-    {
       id: "wedding-day",
       period: "01 · 01 · 2027",
       title: "Mở trang mới vào ngày đầu năm",
       excerpt:
         "Chọn ngày mùng Một đầu năm 2027 làm dấu mốc về chung một nhà, như lời chúc cho một hành trình mới luôn tinh khôi và ấm áp. Sự hiện diện của Quý gia đình và bạn bè là mảnh ghép trọn vẹn nhất cho ngày hạnh phúc của Công & Huyền.",
-      photoSrc: photoPair("2aoboripoxdrhhngkygvgx7etwsicrabwuvxwozo8").full,
-      photoThumbSrc: photoPair("2aoboripoxdrhhngkygvgx7etwsicrabwuvxwozo8")
+      photoSrc: photoPair("2aoboripp3dbth4w28gsguscopbqfffzivodg58s13").full,
+      photoThumbSrc: photoPair("2aoboripp3dbth4w28gsguscopbqfffzivodg58s13")
         .thumb,
-      photoAlt: "Chú rể ôm cô dâu đầy dịu dàng giữa vườn xanh",
+      photoAlt:
+        "Phùng Quang Công và Nguyễn Thị Huyền diện áo dài đỏ cầm đèn Song Hỷ",
       frameStyle: {
-        objectPosition: "50% 35%",
+        objectPosition: "50% 100%",
       },
     },
   ] satisfies LoveStoryChapter[],

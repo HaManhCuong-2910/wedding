@@ -9,10 +9,6 @@ import { WEDDING_DATA } from '~/data/wedding'
         <h2 class="font-display text-3xl font-medium tracking-tight text-[#1E1916] sm:text-4xl lg:text-5xl">
           Chuyện tình nhỏ viết bằng yêu thương
         </h2>
-        <p class="mt-4 text-base leading-relaxed text-[#554A44]">
-          Từng ánh nhìn, từng cái nắm tay và những tháng ngày bình yên đi qua — tất cả dịu dàng ghép
-          lại thành lời hẹn ước ngày 01 tháng 01 năm 2027.
-        </p>
       </div>
 
       <!-- Editorial alternating narrative chapters -->
