@@ -127,7 +127,7 @@ function resetForm() {
 </script>
 
 <template>
-  <section id="xac-nhan" class="relative overflow-x-clip bg-[#F2EBE0] py-20 sm:py-28">
+  <section id="xac-nhan" class="relative overflow-x-clip border-t border-[#1E1916]/10 bg-[#F2EBE0] py-20 sm:py-28">
     <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
       <div v-reveal="{ variant: 'up' }" class="mx-auto max-w-2xl text-center">
         <div class="ornament-rule mb-5 text-[#8A1525]" aria-hidden="true">

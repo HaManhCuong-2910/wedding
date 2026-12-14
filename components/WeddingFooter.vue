@@ -55,7 +55,7 @@ const emit = defineEmits<{
             @click="emit('replay-mist')"
           >
             <Sparkles class="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Xem lại hoạt cảnh cô dâu chú rể</span>
+            <span>Xem lại thiệp mở màn</span>
           </button>
 
           <a

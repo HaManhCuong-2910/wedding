@@ -20,8 +20,8 @@ const navLinks = [
   { href: '#cap-doi', label: 'Cặp đôi' },
   { href: '#cau-chuyen', label: 'Câu chuyện' },
   { href: '#hon-le', label: 'Hôn lễ' },
-  { href: '#album', label: 'Album' },
   { href: '#xac-nhan', label: 'Xác nhận' },
+  { href: '#mung-cuoi', label: 'Mừng cưới' },
 ]
 
 function onScroll() {
@@ -93,13 +93,13 @@ onBeforeUnmount(() => {
           :aria-pressed="musicPlaying"
           :title="
             musicPlaying
-              ? 'Tắt nhạc nền: Để dành cho em'
-              : 'Phát nhạc nền: Để dành cho em'
+              ? 'Tắt nhạc nền: Until I Found You'
+              : 'Phát nhạc nền: Until I Found You'
           "
           :aria-label="
             musicPlaying
-              ? 'Tắt nhạc nền: Để dành cho em'
-              : 'Phát nhạc nền: Để dành cho em'
+              ? 'Tắt nhạc nền: Until I Found You'
+              : 'Phát nhạc nền: Until I Found You'
           "
           @click.stop="emit('toggle-music')"
         >
@@ -126,8 +126,8 @@ onBeforeUnmount(() => {
         <button
           type="button"
           class="hidden h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#1E1916]/15 bg-[#FBF8F3]/80 text-[#554A44] transition-colors duration-200 hover:border-[#8A1525]/40 hover:text-[#6E111E] sm:inline-flex"
-          title="Xem lại hoạt cảnh mở màn cô dâu chú rể"
-          aria-label="Xem lại hoạt cảnh mở màn cô dâu chú rể"
+          title="Xem lại thiệp mở màn"
+          aria-label="Xem lại thiệp mở màn"
           @click="emit('replay-mist')"
         >
           <Sparkles class="h-4 w-4" aria-hidden="true" />
@@ -188,7 +188,7 @@ onBeforeUnmount(() => {
             "
           >
             <Sparkles class="h-4 w-4" aria-hidden="true" />
-            <span>Xem lại hoạt cảnh</span>
+            <span>Mở lại thiệp</span>
           </button>
           <a
             href="#xac-nhan"

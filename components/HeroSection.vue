@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ArrowDown, CalendarHeart } from 'lucide-vue-next'
+import { ArrowDown } from 'lucide-vue-next'
 import { WEDDING_DATA } from '~/data/wedding'
 
 const route = useRoute()
@@ -122,12 +122,31 @@ const guestName = computed(() => {
               <figcaption
                 class="flex items-center justify-between gap-2 bg-[#16221C] px-3.5 py-2 text-[10px] tracking-[0.1em] text-[#E2D5C5] uppercase tabular-nums sm:px-5 sm:py-3 sm:text-xs sm:tracking-[0.14em]"
               >
-                <span class="truncate">Quang Công &amp; Nguyễn Huyền</span>
+                <span class="truncate">Công &amp; Huyền</span>
                 <span class="shrink-0 whitespace-nowrap text-[#DEC18A]">01 · 01 · 2027</span>
               </figcaption>
             </figure>
           </div>
         </div>
+      </div>
+
+      <!-- Studio greeting portrait bridging Hero to Couple section -->
+      <div v-reveal="{ variant: 'scale', delay: 80 }" class="mx-auto mt-10 max-w-sm sm:max-w-md lg:mt-14">
+        <figure
+          class="overflow-hidden rounded-2xl border border-[#1E1916]/10 bg-[#F2EBE0] p-2.5 shadow-[var(--shadow-editorial)]"
+        >
+          <img
+            :src="WEDDING_DATA.coupleAccentThumbs.studioWave"
+            :srcset="`${WEDDING_DATA.coupleAccentThumbs.studioWave} 680w, ${WEDDING_DATA.coupleAccentPhotos.studioWave} 1280w`"
+            sizes="(max-width: 640px) 92vw, 448px"
+            alt="Cô dâu Nguyễn Thị Huyền nâng cao bó hoa trắng và chú rể Phùng Quang Công vẫy tay chào trong studio"
+            width="680"
+            height="1020"
+            loading="lazy"
+            decoding="async"
+            class="aspect-[2/3] w-full rounded-xl object-cover"
+          >
+        </figure>
       </div>
 
       <!-- Subtle scroll cue -->

@@ -4,20 +4,15 @@ export interface WeddingPhoto {
   thumbSrc: string;
   alt: string;
   caption: string;
-  chapter: "woodland" | "aodai" | "studio";
-  chapterLabel: string;
-  featured?: boolean;
 }
 
 export interface CeremonyEvent {
   id: "bride" | "groom";
   sideLabel: string;
   title: string;
-  familyTitle: string;
   dateDisplay: string;
   lunarDate: string;
   weekday: string;
-  province: string;
   locationName: string;
   address: string;
   mapUrl: string;
@@ -31,6 +26,17 @@ export interface CeremonyEvent {
   }[];
   calendarStartIso: string;
   calendarEndIso: string;
+}
+
+export interface BankGiftAccount {
+  id: "groom" | "bride";
+  sideLabel: string;
+  roleLabel: string;
+  recipientName: string;
+  bankName: string;
+  accountNumber: string;
+  accountHolder: string;
+  qrImageUrl: string;
 }
 
 export interface LoveStoryChapter {
@@ -65,18 +71,11 @@ export const WEDDING_DATA = {
 
   date: {
     isoTarget: "2027-01-01T11:30:00+07:00",
-    day: "01",
-    month: "01",
-    year: "2027",
     fullDisplay: "01 · 01 · 2027",
     weekday: "Thứ Sáu",
     vietnameseDate: "Thứ Sáu, ngày 01 tháng 01 năm 2027",
     lunarDate: "Tức ngày 24 tháng 11 năm Bính Ngọ",
-    seasonNote: "Ngày đầu năm mới giữa tiết trời đông xuân giao mùa",
   },
-
-  googleSheetUrl:
-    "https://docs.google.com/spreadsheets/d/1NL-f8QylIWcGL1gh0hL1LtO-6AiTZUZDyRs4nBsO0a0/edit?gid=0#gid=0",
 
   ogImage: "/og-image.jpg",
   heroPhoto: photoPair("2aoboripotxdhwrhxtoefbwt2hbdp0bj7gtjdcmg5").full,
@@ -100,11 +99,9 @@ export const WEDDING_DATA = {
       id: "bride",
       sideLabel: "Nhà Gái",
       title: "Lễ Vu Quy",
-      familyTitle: "Tư gia Nhà Gái",
       dateDisplay: "31/12/2026 – 01/01/2027",
       weekday: "",
       lunarDate: "23 – 24/11 ÂL (năm Bính Ngọ)",
-      province: "Bắc Ninh",
       locationName: "Tư gia Nhà Gái",
       address: "Nhân Hữu, Nhân Thắng, Bắc Ninh",
       mapUrl:
@@ -133,11 +130,9 @@ export const WEDDING_DATA = {
       id: "groom",
       sideLabel: "Nhà Trai",
       title: "Lễ Thành Hôn",
-      familyTitle: "Tư gia Nhà Trai",
       dateDisplay: "01/01/2027",
       weekday: "Thứ Sáu",
       lunarDate: "24/11 ÂL (năm Bính Ngọ)",
-      province: "Lạng Sơn",
       locationName: "Tư gia Nhà Trai",
       address: "Số 10 Phai Luông 8, Lương Văn Tri, TP. Lạng Sơn",
       mapUrl:
@@ -204,31 +199,11 @@ export const WEDDING_DATA = {
 
   gallery: [
     {
-      id: "photo-01",
-      src: photoPair("2aoboripom9f4bpfjapohvne0tbqow2bgkxxjqyg1").full,
-      thumbSrc: photoPair("2aoboripom9f4bpfjapohvne0tbqow2bgkxxjqyg1").thumb,
-      alt: "Chân dung toàn thân chú rể vest đen và cô dâu váy trắng cầm hoa lan giữa vườn cọ",
-      caption: "Dáng vẻ rạng ngời bên nhau",
-      chapter: "woodland",
-      chapterLabel: "Rừng Hoàng Hôn",
-    },
-    {
-      id: "photo-02",
-      src: photoPair("2aoboripooqraeki2elutraqqmefiecvd6wqv18q2").full,
-      thumbSrc: photoPair("2aoboripooqraeki2elutraqqmefiecvd6wqv18q2").thumb,
-      alt: "Chân dung cận cảnh cặp đôi mỉm cười tươi tắn giữa hàng cây nắng ấm",
-      caption: "Nụ cười trong nắng sớm",
-      chapter: "woodland",
-      chapterLabel: "Rừng Hoàng Hôn",
-    },
-    {
-      id: "photo-03",
-      src: photoPair("2aoboriporucsaz10wdimluff1rlbikuyblvfjem3").full,
-      thumbSrc: photoPair("2aoboriporucsaz10wdimluff1rlbikuyblvfjem3").thumb,
-      alt: "Chú rể nắm tay cô dâu khiêu vũ dưới ánh nắng chiều",
-      caption: "Điệu khiêu vũ giữa chiều vàng",
-      chapter: "woodland",
-      chapterLabel: "Rừng Hoàng Hôn",
+      id: "photo-11",
+      src: photoPair("2aoboripp3encxgtfe6hsjf4nzxzcolmsloy2ufg11").full,
+      thumbSrc: photoPair("2aoboripp3encxgtfe6hsjf4nzxzcolmsloy2ufg11").thumb,
+      alt: "Cô dâu khoác tay chú rể mỉm cười vẫy chào trong không gian studio hoa trắng",
+      caption: "Lời chào trân trọng tới quan khách",
     },
     {
       id: "photo-04",
@@ -236,36 +211,6 @@ export const WEDDING_DATA = {
       thumbSrc: photoPair("2aoboripos4njiix6ovqfxkt5o0rp2fsqbyzvsak4").thumb,
       alt: "Cặp đôi rạng rỡ khoe nhẫn cưới hướng về ống kính",
       caption: "Kỷ vật ước hẹn trăm năm",
-      chapter: "woodland",
-      chapterLabel: "Rừng Hoàng Hôn",
-    },
-    {
-      id: "photo-05",
-      src: photoPair("2aoboripotxdhwrhxtoefbwt2hbdp0bj7gtjdcmg5").full,
-      thumbSrc: photoPair("2aoboripotxdhwrhxtoefbwt2hbdp0bj7gtjdcmg5").thumb,
-      alt: "Nắng chiều xuyên qua khăn voan cô dâu Nguyễn Thị Huyền bên chú rể Quang Công",
-      caption: "Ánh hoàng hôn sau tấm voan",
-      chapter: "woodland",
-      chapterLabel: "Rừng Hoàng Hôn",
-      featured: true,
-    },
-    {
-      id: "photo-06",
-      src: photoPair("2aoboripovtzhyyz5rtfqf3ev6u3ffuxn2kg7uhq6").full,
-      thumbSrc: photoPair("2aoboripovtzhyyz5rtfqf3ev6u3ffuxn2kg7uhq6").thumb,
-      alt: "Cặp đôi nắm tay nổi bật với tà váy cưới trắng trên thảm cỏ xanh",
-      caption: "Tựa vào nhau đi hết đường dài",
-      chapter: "woodland",
-      chapterLabel: "Rừng Hoàng Hôn",
-    },
-    {
-      id: "photo-07",
-      src: photoPair("2aoboripowo5ttacdy1pf5efbqqrvtkikyo0isoe7").full,
-      thumbSrc: photoPair("2aoboripowo5ttacdy1pf5efbqqrvtkikyo0isoe7").thumb,
-      alt: "Khoảnh khắc nhìn nhau cười rạng rỡ dưới tán cây",
-      caption: "Ánh nhìn không giấu nổi niềm vui",
-      chapter: "woodland",
-      chapterLabel: "Rừng Hoàng Hôn",
     },
     {
       id: "photo-08",
@@ -273,56 +218,52 @@ export const WEDDING_DATA = {
       thumbSrc: photoPair("2aoboripoxdrhhngkygvgx7etwsicrabwuvxwozo8").thumb,
       alt: "Chú rể ôm trọn cô dâu trong ánh chiều dịu nhẹ",
       caption: "Bình yên trong vòng tay nhau",
-      chapter: "woodland",
-      chapterLabel: "Rừng Hoàng Hôn",
     },
     {
-      id: "photo-09",
-      src: photoPair("2aoboripoxnile3zrtxqwtzujobz1pexqp352uyi9").full,
-      thumbSrc: photoPair("2aoboripoxnile3zrtxqwtzujobz1pexqp352uyi9").thumb,
-      alt: "Cặp đôi tựa trán tình tứ bên rừng cọ xanh thẫm",
-      caption: "Dịu êm giữa khu rừng xanh",
-      chapter: "woodland",
-      chapterLabel: "Rừng Hoàng Hôn",
+      id: "photo-02",
+      src: photoPair("2aoboripooqraeki2elutraqqmefiecvd6wqv18q2").full,
+      thumbSrc: photoPair("2aoboripooqraeki2elutraqqmefiecvd6wqv18q2").thumb,
+      alt: "Chân dung cận cảnh cặp đôi mỉm cười tươi tắn giữa hàng cây nắng ấm",
+      caption: "Nụ cười trong nắng sớm",
     },
     {
-      id: "photo-10",
-      src: photoPair("2aoboripp3bcappltpjev0x3vjkgkztvywzy86c010").full,
-      thumbSrc: photoPair("2aoboripp3bcappltpjev0x3vjkgkztvywzy86c010").thumb,
-      alt: "Cô dâu nâng cao bó hoa trắng và chú rể vẫy tay chào vui tươi trong studio",
-      caption: "Hân hoan đón chào ngày mới",
-      chapter: "studio",
-      chapterLabel: "Studio Trắng",
+      id: "photo-01",
+      src: photoPair("2aoboripom9f4bpfjapohvne0tbqow2bgkxxjqyg1").full,
+      thumbSrc: photoPair("2aoboripom9f4bpfjapohvne0tbqow2bgkxxjqyg1").thumb,
+      alt: "Chân dung toàn thân chú rể vest đen và cô dâu váy trắng cầm hoa lan giữa vườn cọ",
+      caption: "Dáng vẻ rạng ngời bên nhau",
     },
     {
-      id: "photo-11",
-      src: photoPair("2aoboripp3encxgtfe6hsjf4nzxzcolmsloy2ufg11").full,
-      thumbSrc: photoPair("2aoboripp3encxgtfe6hsjf4nzxzcolmsloy2ufg11").thumb,
-      alt: "Cô dâu khoác tay chú rể mỉm cười vẫy chào trong không gian studio hoa trắng",
-      caption: "Lời chào trân trọng tới quan khách",
-      chapter: "studio",
-      chapterLabel: "Studio Trắng",
-    },
-    {
-      id: "photo-12",
-      src: photoPair("2aoboripp39mfn9xf4efpambhfyxwme9xjrrqray12").full,
-      thumbSrc: photoPair("2aoboripp39mfn9xf4efpambhfyxwme9xjrrqray12").thumb,
-      alt: "Cô dâu chú rể khoác tay trang trọng trong trang phục áo dài đỏ truyền thống",
-      caption: "Nét truyền thống Á Đông",
-      chapter: "aodai",
-      chapterLabel: "Áo Dài Đỏ",
-    },
-    {
-      id: "photo-13",
-      src: photoPair("2aoboripp3dbth4w28gsguscopbqfffzivodg58s13").full,
-      thumbSrc: photoPair("2aoboripp3dbth4w28gsguscopbqfffzivodg58s13").thumb,
-      alt: "Phùng Quang Công và Nguyễn Thị Huyền diện áo dài đỏ cầm đèn Song Hỷ",
-      caption: "Sắc đỏ Song Hỷ ngày chung đôi",
-      chapter: "aodai",
-      chapterLabel: "Áo Dài Đỏ",
-      featured: true,
+      id: "photo-06",
+      src: photoPair("2aoboripovtzhyyz5rtfqf3ev6u3ffuxn2kg7uhq6").full,
+      thumbSrc: photoPair("2aoboripovtzhyyz5rtfqf3ev6u3ffuxn2kg7uhq6").thumb,
+      alt: "Cặp đôi nắm tay nổi bật với tà váy cưới trắng trên thảm cỏ xanh",
+      caption: "Tựa vào nhau đi hết đường dài",
     },
   ] satisfies WeddingPhoto[],
+
+  giftAccounts: [
+    {
+      id: "groom",
+      sideLabel: "Mừng cưới Nhà Trai",
+      roleLabel: "Chú rể",
+      recipientName: "Phùng Quang Công",
+      bankName: "Ngân hàng Techcombank",
+      accountNumber: "5689 7682 6789",
+      accountHolder: "PHUNG QUANG CONG",
+      qrImageUrl: "/qr-nha-trai.png",
+    },
+    {
+      id: "bride",
+      sideLabel: "Mừng cưới Nhà Gái",
+      roleLabel: "Cô dâu",
+      recipientName: "Nguyễn Thị Huyền",
+      bankName: "Ngân hàng Techcombank",
+      accountNumber: "1903 3137 1130 21",
+      accountHolder: "NGUYEN THI HUYEN",
+      qrImageUrl: "/qr-nha-gai.png",
+    },
+  ] satisfies BankGiftAccount[],
 
   initialWishes: [
     {

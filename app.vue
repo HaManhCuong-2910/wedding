@@ -99,7 +99,7 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="relative min-h-screen w-full overflow-x-clip bg-[#FBF8F3] text-[#1E1916]">
-    <!-- Opening animated 3D chibi Bride & Groom stage -->
+    <!-- Opening interactive 3D wedding envelope intro -->
     <MistIntro
       :replay-key="mistReplayKey"
       @user-interact="handleIntroInteract"
@@ -129,8 +129,8 @@ onBeforeUnmount(() => {
       <CountdownSection />
       <LoveStorySection />
       <CeremonySection />
-      <GallerySection />
       <RsvpSection />
+      <GiftSection />
     </main>
 
     <!-- Closing gratitude footer -->

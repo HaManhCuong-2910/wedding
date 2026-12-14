@@ -174,7 +174,7 @@ onBeforeUnmount(() => {
   <div class="fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-[55]">
     <audio
       ref="audioRef"
-      src="/de_danh_cho_em_cut.mp3"
+      src="/until_i_found_you_cut.mp3?v=2"
       loop
       preload="metadata"
       playsinline
@@ -189,13 +189,13 @@ onBeforeUnmount(() => {
       :aria-pressed="isPlaying"
       :aria-label="
         isPlaying
-          ? 'Tắt nhạc nền: Để dành cho em'
-          : 'Phát nhạc nền: Để dành cho em'
+          ? 'Tắt nhạc nền: Until I Found You'
+          : 'Phát nhạc nền: Until I Found You'
       "
       :title="
         isPlaying
-          ? 'Tắt nhạc nền: Để dành cho em'
-          : 'Phát nhạc nền: Để dành cho em'
+          ? 'Tắt nhạc nền: Until I Found You'
+          : 'Phát nhạc nền: Until I Found You'
       "
       @click.stop="togglePlay"
     >
@@ -215,7 +215,7 @@ onBeforeUnmount(() => {
       </span>
 
       <span class="hidden items-center gap-1.5 text-xs font-medium tracking-wide sm:inline-flex">
-        <span>{{ isPlaying ? 'Để dành cho em' : 'Bật nhạc cưới' }}</span>
+        <span>{{ isPlaying ? 'Until I Found You' : 'Bật nhạc cưới' }}</span>
         <Pause
           v-if="isPlaying"
           class="h-3 w-3 text-[#DEC18A] opacity-80 transition group-hover:opacity-100"
